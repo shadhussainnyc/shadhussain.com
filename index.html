@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shad Hussain | Events, Communications and Creative Production</title>
+<meta name="description" content="Shad Hussain is an events, communications and creative production professional in New York with more than ten years of experience in Bangladesh and the United States, now at the New York State Senate.">
+<link rel="canonical" href="https://www.shadhussain.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Shad Hussain | Events, Communications and Creative Production">
+<meta property="og:description" content="Shad Hussain is an events, communications and creative production professional in New York with more than ten years of experience in Bangladesh and the United States, now at the New York State Senate.">
+<meta property="og:url" content="https://www.shadhussain.com/">
+<meta property="og:image" content="https://www.shadhussain.com/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="hero.jpg" imagesrcset="hero.jpg 2500w, hero-4000.jpg 4000w" imagesizes="100vw">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Shad Hussain",
+  "url": "https://www.shadhussain.com",
+  "jobTitle": "Events, Communications and Creative Production",
+  "worksFor": {"@type": "GovernmentOrganization", "name": "New York State Senate"},
+  "homeLocation": {"@type": "Place", "name": "New York, NY"},
+  "knowsLanguage": ["English", "Bengali", "Hindi", "Urdu"],
+  "knowsAbout": ["Event planning", "Communications", "Graphic design", "Photography", "Video editing"],
+  "sameAs": ["https://www.linkedin.com/in/hussainshad013/", "https://www.instagram.com/shadhussainnyc/", "https://www.youtube.com/@ShadHussainNYC"]
+}
+</script>
+<style>
+/* Layout: alternating white and black full-width blocks; full-bleed photo hero with type laid over it.
+   Single committed look (white and black), so no dark-mode remap. */
+:root{
+  --white:#FFFFFF; --black:#0A0A0A; --red:#D21F3C; --grey-w:#6B6B6B; --grey-b:#9A9A9A; --line-w:#E6E6E6;
+  --head:"Anton","Oswald",Impact,"Arial Narrow",sans-serif;
+  --body:"Poppins","Segoe UI",Helvetica,Arial,sans-serif;
+  --gutter-l:max(clamp(20px,3vw,56px),env(safe-area-inset-left,0px));
+  --gutter-r:max(clamp(20px,3vw,56px),env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--black);font-family:var(--body);font-size:16px;line-height:1.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* menu bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--white)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--white);border-bottom:1px solid var(--line-w)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;height:64px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.name{font-family:var(--head);font-size:24px;letter-spacing:.06em;color:var(--black);text-decoration:none}
+.burger{width:44px;height:44px;display:grid;place-content:center;gap:6px;background:none;border:0;cursor:pointer;padding:0}
+.burger span{display:block;width:26px;height:2px;background:var(--black);transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+.menu{position:fixed;inset:0;z-index:15;background:var(--black);color:var(--white);
+  padding-top:calc(env(safe-area-inset-top,0px) + 96px);padding-left:var(--gutter-l);padding-right:var(--gutter-r);
+  display:flex;flex-direction:column;gap:6px}
+.menu[hidden]{display:none}
+.menu a{font-family:var(--head);font-size:clamp(44px,9vw,88px);line-height:1.15;text-transform:uppercase;color:var(--white);text-decoration:none;width:fit-content}
+.menu a:hover{color:var(--red)}
+.menu small{margin-top:24px;color:var(--grey-b);font-size:14px}
+
+/* landing: full bleed on desktop and phone */
+.landing{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:980px;overflow:hidden;background:var(--black)}
+.landing img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:54% 30%}
+.landing::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.88) 0%,rgba(10,10,10,.55) 32%,rgba(10,10,10,0) 62%)}
+.landing-copy{position:absolute;left:0;right:0;bottom:0;z-index:1;color:var(--white);
+  padding-left:var(--gutter-l);padding-right:var(--gutter-r);padding-bottom:clamp(32px,6vh,72px);
+  display:flex;flex-direction:column;gap:18px;max-width:1100px}
+.landing h1{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.1;letter-spacing:.005em;
+  font-size:clamp(48px,8.4vw,128px);margin:0;text-wrap:balance}
+.landing h1 em{font-style:normal;color:var(--red)}
+.landing p{margin:0;max-width:52ch;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.86)}
+@media (max-width:640px){.landing img{object-position:56% 28%}}
+/* wide screens: keep the headline in the left column so it never covers the face */
+@media (min-width:821px){
+  .landing img{object-position:30% 30%}
+  .landing::after{background:linear-gradient(to top,rgba(10,10,10,.8) 0%,rgba(10,10,10,0) 55%),linear-gradient(to right,rgba(10,10,10,.6) 0%,rgba(10,10,10,.25) 38%,rgba(10,10,10,0) 55%)}
+  .landing-copy{max-width:calc(42vw + var(--gutter-l))}
+  .landing h1{font-size:clamp(44px,4.4vw,92px)}
+}
+/* large screens: headline on two lines, "Events, Communications" then "and Creative Production" */
+@media (min-width:1100px){
+  .landing-copy{max-width:none;padding-left:var(--t-left,var(--gutter-l));padding-bottom:var(--t-bottom,clamp(32px,6vh,72px));gap:var(--t-gap,0px)}
+  .landing p{font-size:var(--t-blurb,16.5px)}
+  .landing h1 .l,.landing p .l{display:block;white-space:nowrap}
+  .landing p{max-width:none}
+  .landing h1{font-size:var(--t-head,5.8vw)}
+  .landing::after{background:linear-gradient(to top,rgba(10,10,10,.85) 0%,rgba(10,10,10,.45) 35%,rgba(10,10,10,0) 60%)}
+}
+
+
+/* AI workflow: coded motion-graphics explainer */
+.ai{--edge:max(var(--gutter-l),calc((100% - 1280px) / 2));background:var(--black);color:var(--white);padding-block:clamp(64px,9vw,120px)}
+.ai-in{max-width:none}
+.ai>.ai-in>h2,.ai-nav{padding-inline:var(--edge)}
+.ai>.ai-in>h2{font-family:var(--head);font-weight:400;font-size:clamp(48px,7vw,124px);line-height:1.05;text-wrap:balance;letter-spacing:.005em;text-transform:uppercase;margin:0 0 clamp(28px,3.5vw,48px)}
+.ai>.ai-in>h2 em{font-style:normal;color:var(--red)}
+.stage{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:900px;overflow:hidden;background:#121212}
+.scene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,64px) max(var(--edge),88px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .5s}
+.s-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.kick{margin:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--grey-b)}
+.kick b{color:var(--white);font-weight:600}
+.scene h3{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(40px,5.2vw,84px)}
+.scene h3 em{font-style:normal;color:var(--red)}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}
+.ln>span{display:block;transform:translateY(110%)}
+.on .ln>span{transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0) * 1ms)}
+.s-body{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.55;color:var(--grey-b);max-width:40ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid #3a3a3a;padding:7px 12px;border-radius:999px}
+.fu{opacity:0;transform:translateY(14px)}
+.on .fu{opacity:1;transform:none;transition:opacity .6s calc(var(--d,0) * 1ms),transform .6s calc(var(--d,0) * 1ms)}
+.s-vis{position:relative;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+/* 01 research */
+.doc{position:relative;width:min(100%,380px);background:#141414;border:1px solid #2a2a2a;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.doc i{display:block;height:9px;border-radius:2px;background:#2c2c2c;width:var(--w)}
+.on .doc i{animation:hl 4.4s calc(var(--k) * 260ms + 600ms) both}
+@keyframes hl{0%,15%{background:#2c2c2c}30%,100%{background:#cfcfcf}}
+.doc .scan{position:absolute;left:0;right:0;height:2px;background:var(--red);box-shadow:0 0 18px var(--red);top:20px;opacity:0}
+.on .doc .scan{animation:scan 2.6s .5s ease-in-out both}
+@keyframes scan{0%{top:20px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 20px);opacity:0}}
+.note{position:absolute;right:-6%;bottom:-8%;width:56%;background:var(--white);color:var(--black);padding:16px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.note span{display:block;height:7px;background:#d6d6d6;margin-top:9px;border-radius:2px}
+.note span:nth-child(3){width:70%}
+/* 02 outreach */
+.net{position:relative;width:min(100%,420px);aspect-ratio:1}
+.hub{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--red);z-index:2}
+.on .hub{animation:hub 1.8s ease-out infinite}
+@keyframes hub{0%{box-shadow:0 0 0 0 rgba(210,31,60,.55)}100%{box-shadow:0 0 0 22px rgba(210,31,60,0)}}
+.ray{position:absolute;left:50%;top:50%;width:42%;height:2px;background:#333;transform-origin:0 50%;transform:rotate(var(--a)) scaleX(0)}
+.on .ray{transform:rotate(var(--a)) scaleX(1);transition:transform .7s calc(var(--k) * 90ms + 300ms) cubic-bezier(.2,.8,.2,1)}
+.ray::before{content:"";position:absolute;right:-9px;top:-8px;width:12px;height:12px;border-radius:50%;border:3px solid var(--white);background:var(--black)}
+.ray::after{content:"";position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red);opacity:0}
+.on .ray::after{animation:send 2.2s calc(var(--k) * 270ms + 1100ms) ease-in infinite}
+@keyframes send{0%{left:0;opacity:0}10%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+/* 03 creative */
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;width:100%}
+.chain figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chain .fr{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1a1a1a}
+.chain .fr img,.chain .fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chain figcaption{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-b)}
+.chain .ar{color:var(--red);font-family:var(--head);font-size:28px}
+/* 04 website */
+.browser{width:min(100%,460px);background:#141414;border:1px solid #2a2a2a}
+.browser .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid #2a2a2a}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:#3a3a3a}
+.browser .pg{display:flex;flex-direction:column}
+.browser .pg div{transform:scaleY(0);transform-origin:top}
+.on .browser .pg div{transform:none;transition:transform .5s calc(var(--k) * 260ms + 400ms) cubic-bezier(.2,.8,.2,1)}
+.pg .b1{height:84px;background:url(hero.jpg) center 30%/cover;position:relative}
+.pg .b1::after{content:"";position:absolute;left:10px;bottom:10px;width:55%;height:12px;background:var(--white);box-shadow:0 -18px 0 var(--white)}
+.pg .b2{height:30px;background:#0a0a0a;border-top:1px solid #222;border-bottom:1px solid #222}
+.pg .b3{height:70px;background:var(--white);background-image:linear-gradient(90deg,#ddd 0 30%,transparent 30% 35%,#ddd 35% 65%,transparent 65% 70%,#ddd 70%);background-size:calc(100% - 20px) 46px;background-position:10px 12px;background-repeat:no-repeat}
+.pg .b4{height:50px;background:#0a0a0a}
+.chat{position:absolute;right:0;bottom:4%;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.chat span{background:var(--white);color:var(--black);font-size:13px;font-weight:500;padding:9px 14px;border-radius:14px 14px 2px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(10px)}
+.on .chat span{opacity:1;transform:none;transition:opacity .4s calc(var(--k) * 900ms + 1500ms),transform .4s calc(var(--k) * 900ms + 1500ms)}
+/* 05 craft */
+.scene.craft{grid-template-columns:1fr}
+.scene.craft h3{font-size:clamp(48px,7vw,120px)}
+/* progress and controls */
+.ai-nav{display:flex;align-items:stretch;gap:6px;margin-top:18px}
+.ai-nav ol{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.ai-nav button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;width:100%;padding:8px 0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-b)}
+.ai-nav button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ai-nav .track{display:block;height:2px;background:#2a2a2a;position:relative;overflow:hidden}
+.ai-nav .track i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left}
+.ai-nav button.done .track i{transform:scaleX(1);background:#555}
+.ai-nav button[aria-current="true"] .track i{animation:prog var(--dur,6000ms) linear forwards}
+.ai.paused .ai-nav button[aria-current="true"] .track i{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.stage-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08);z-index:3}
+.stage-bar i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left}
+.stage-bar i.run{animation:prog var(--dur,6000ms) linear forwards}
+.ai.paused .stage-bar i.run{animation-play-state:paused}
+.arw{all:unset;position:absolute;top:50%;z-index:3;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--white);background:rgba(10,10,10,.55);border:1px solid #3a3a3a;transition:background .2s,border-color .2s,transform .3s}
+.arw:hover,.arw:focus-visible{background:var(--red);border-color:var(--red);transform:scale(1.08)}
+.arw:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+.arw svg{width:18px;height:18px}
+.arw-prev{left:clamp(8px,1.5vw,24px)}.arw-next{right:clamp(8px,1.5vw,24px)}
+.ai-nav button[aria-current="true"]{color:var(--red)}
+@media (max-width:820px){.arw{top:auto;bottom:18px;margin-top:0;width:42px;height:42px}.scene{padding-inline:var(--edge)}}
+.ai-nav .pp{all:unset;cursor:pointer;width:40px;display:flex;align-items:center;justify-content:center;color:var(--white);border:1px solid #333}
+.ai-nav .pp:focus-visible{outline:2px solid var(--red)}
+.ai-nav .pp svg{width:14px;height:14px}
+@media (max-width:820px){
+  .stage{height:660px;min-height:0;max-height:none}
+  .scene.craft h3{font-size:38px}
+  .scene{grid-template-columns:1fr;align-content:start;gap:28px}
+  .s-vis{height:auto}
+  .net{width:min(80%,300px)}
+  .ai-nav ol{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ai-nav button span.t{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .scene,.ln>span,.fu,.browser .pg div,.chat span,.ray{transition:none!important;animation:none!important}
+  .ln>span,.fu,.chat span{transform:none;opacity:1}
+  .browser .pg div{transform:none}
+  .ray{transform:rotate(var(--a)) scaleX(1)}
+  .doc i,.doc .scan,.hub,.ray::after,.ai-nav .track i{animation:none!important}
+}
+
+
+/* contact */
+.contact{background:var(--white);color:var(--black);padding-block:clamp(80px,11vw,160px);padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.contact-in{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,3vw,40px)}
+.contact h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.contact .big{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(52px,8vw,140px);text-wrap:balance}
+.contact .big em{font-style:normal;color:var(--red)}
+.contact .mail{display:inline-block;color:var(--black);text-decoration:none;font-weight:500;font-size:clamp(20px,2.6vw,36px);border-bottom:2px solid var(--black);padding-bottom:4px;transform-origin:left center;transition:transform .4s,border-color .2s}
+.contact .mail:hover,.contact .mail:focus-visible{transform:scale(1.08);border-color:var(--red)}
+.contact .meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;font-size:15px;color:var(--grey-w)}
+.contact .meta a{display:inline-block;color:var(--black);text-decoration:none;font-weight:600;letter-spacing:.04em;border-bottom:1.5px solid var(--black);padding-bottom:3px;transform-origin:left center;transition:transform .4s,border-color .2s}
+.contact .meta a:hover,.contact .meta a:focus-visible{transform:scale(1.08);border-color:var(--red)}
+.foot{background:var(--black);color:var(--grey-b);font-size:13px;padding-block:28px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.foot-in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media (prefers-reduced-motion: reduce){.contact .mail,.contact .meta a{transition:none}}
+@media (max-width:640px){.contact .meta span{flex-basis:100%}}
+
+/* gap blocks */
+.gap{height:clamp(28px,4vw,48px)}
+.gap.w{background:var(--white)}
+.gap.b{background:var(--black)}
+
+/* marquee */
+.marquee{background:var(--black);color:var(--white);padding-block:clamp(40px,6vw,72px);overflow:hidden}
+.marquee h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--white);
+  margin:0 0 28px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.track{display:flex;width:max-content;animation:scroll 48s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track ul{display:flex;list-style:none;margin:0;padding:0}
+.track li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-right:72px;white-space:nowrap}
+.track b{font-family:var(--head);font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;font-variant-numeric:tabular-nums}
+.track span{font-size:clamp(14px,1.3vw,17px);color:var(--white);white-space:normal;max-width:18ch;line-height:1.35}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .track{animation:none;width:auto}
+  .track ul[aria-hidden]{display:none}
+  .track ul{flex-wrap:wrap;row-gap:28px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+}
+
+/* pillars */
+.pillars{background:var(--white);padding-block:clamp(64px,9vw,120px);padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.pillars-in{max-width:1280px;margin:0 auto}
+.pillars h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--black);margin:0 0 32px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.5vw,36px);list-style:none;margin:0;padding:0}
+.card{display:flex;flex-direction:column;gap:28px;min-width:0;color:var(--black);text-decoration:none}
+.ph{position:relative;aspect-ratio:3/4;max-width:100%;background:#F2F2F2;overflow:hidden;
+  background-image:repeating-linear-gradient(135deg,transparent 0 16px,#E3E3E3 16px 17px);transition:transform .4s}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;left:12px;bottom:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-w);background:var(--white);padding:4px 8px}
+.card:hover .ph,.card:focus-visible .ph{transform:scale(1.08);z-index:2}
+.card h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(36px,3.6vw,52px);line-height:1.1;margin:0;text-wrap:balance}
+.card p{margin:0;color:var(--grey-w);max-width:34ch}
+.card .more{font-size:14px;font-weight:600;letter-spacing:.04em;border-bottom:1.5px solid var(--black);width:fit-content;padding-bottom:2px}
+.card:hover .more{border-color:var(--red)}
+@media (max-width:820px){.cards{grid-template-columns:1fr;gap:56px}}
+@media (prefers-reduced-motion: reduce){.ph{transition:none}}
+/* text links grow 8% on hover, matching the photo cards */
+.card .more,.story a,.menu a{display:inline-block;transform-origin:left center;transition:transform .4s,border-color .2s,color .2s}
+.card:hover .more,.card:focus-visible .more,.story a:hover,.story a:focus-visible,.menu a:hover,.menu a:focus-visible{transform:scale(1.08)}
+@media (prefers-reduced-motion: reduce){.card .more,.story a,.menu a{transition:none}}
+
+/* journey: vertical subway line, newest at top, all text right of the line */
+.journey{background:var(--black);color:var(--white);padding-block:clamp(64px,9vw,120px);padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.journey-in{max-width:1280px;margin:0 auto}
+.journey h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--white);margin:0 0 56px}
+.route{--lx:9px;list-style:none;margin:0;padding:0;max-width:900px}
+.route li{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:32px;align-items:start}
+.stop{padding-bottom:56px}
+.stop:last-child{padding-bottom:0}
+.stop .dot{grid-column:1;grid-row:1;width:22px;height:22px;border-radius:50%;background:var(--black);border:4px solid var(--white);position:relative;z-index:1}
+.txt{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0}
+.when{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-b);line-height:22px}
+.org{font-family:var(--head);font-weight:400;margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1.1;text-transform:uppercase;margin-top:8px;text-wrap:balance}
+.role{font-size:15px;font-weight:600;line-height:1.4;margin-top:8px}
+.what{font-size:15px;line-height:1.55;color:var(--grey-b);margin:4px 0 0}
+.stop::before{content:"";position:absolute;left:var(--lx);top:11px;bottom:-11px;width:4px;background:var(--white)}
+.stop:last-child::before{display:none}
+.stop.flyfrom::before{display:none}
+.route{position:relative}
+.move{padding:8px 0 48px}
+.move .txt{grid-column:2}
+.move .mv{text-wrap:balance;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);line-height:22px}
+.move .mvd{font-size:13px;color:var(--grey-b);margin-top:2px}
+/* flight: dashed track between the last Bangladesh stop and the first New York stop, placed by script */
+.route li.flight{position:absolute;display:none;left:calc(var(--lx) + .5px);width:0;border-left:3px dashed var(--grey-b);padding:0;opacity:1;transform:none}
+.route li.flight.ready{display:block}
+.flight .pip{position:absolute;left:-6.5px;bottom:0;width:10px;height:10px;margin-bottom:-5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(210,31,60,.25);animation:flypip 2.8s cubic-bezier(.45,0,.25,1) infinite}
+.move .jet{grid-column:1;grid-row:1;position:relative;z-index:2;width:22px;height:24px;margin-top:-1px;color:var(--grey-b);background:var(--black);padding:2px 0}
+.move .jet svg{display:block;width:22px;height:20px}
+@keyframes flypip{0%{bottom:0;opacity:0}10%{opacity:1}85%{opacity:1}100%{bottom:100%;opacity:0}}
+@media (prefers-reduced-motion: reduce){.flight .pip{display:none}}
+.stop.here .dot{background:var(--red);border-color:var(--red)}
+.stop.here .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--red);animation:pulse 1.8s ease-out infinite}
+.stop .tag{order:-1;line-height:22px;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+@keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(2.2);opacity:0}}
+/* story: separate white block linking to the essay page */
+.story{background:var(--white);color:var(--black);padding-block:clamp(72px,10vw,140px);padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.story-in{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.story h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.story p{margin:0;font-size:clamp(22px,2.6vw,36px);line-height:1.35;font-weight:500;max-width:30ch;text-wrap:balance}
+.story a{color:var(--black);text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.04em;border-bottom:1.5px solid var(--black);padding-bottom:3px}
+.story a:hover,.story a:focus-visible{border-color:var(--red)}
+.story-links{display:flex;flex-wrap:wrap;gap:16px 40px}
+.story p em{font-style:normal;color:var(--red)}
+.story p{text-transform:uppercase;letter-spacing:.01em;max-width:28ch}
+/* draw-in, only armed by script when the block is still below the fold */
+.journey.armed .route li{opacity:0;transform:translateY(10px)}
+.journey.go .route li{opacity:1;transform:none;transition:opacity .5s ease-out,transform .5s ease-out;transition-delay:calc(var(--i) * 140ms)}
+@media (max-width:820px){
+  .route li{column-gap:18px}
+  .stop{padding-bottom:44px}
+  .what,.role{font-size:14px}
+}
+@media (prefers-reduced-motion: reduce){.stop.here .dot::after{animation:none}}
+
+.next{background:var(--white);padding-block:56px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);color:var(--grey-w);font-size:14px;text-align:center}
+.next b{display:block;font-family:var(--head);font-weight:400;font-size:28px;color:var(--black);letter-spacing:.02em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="name" href="#top">SHAD HUSSAIN</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Main" hidden>
+  <a href="#work">Work</a>
+  <a href="#journey">Journey</a>
+  <a href="#ai">How I use AI</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+  <section class="landing" aria-labelledby="headline">
+    <img src="hero.jpg" srcset="hero.jpg 2500w, hero-4000.jpg 4000w" sizes="100vw" alt="Shad Hussain in a navy suit and red striped tie, smiling and gesturing in a bright office" width="2500" height="1406" fetchpriority="high">
+    <div class="landing-copy">
+      <h1 id="headline"><span class="sr">Shad Hussain: </span><span class="l">Events, Communications</span> <span class="l"><em>and</em> Creative Production</span></h1>
+      <p><span class="l">For more than a decade I have brought people together through events, campaigns and media.</span> <span class="l">Today I do that and a little more at the New York State Senate.</span></p>
+    </div>
+  </section>
+
+  <section class="marquee" aria-labelledby="numbers">
+    <h2 id="numbers">My work in numbers</h2>
+    <div class="track">
+      <ul>
+        <li><b>10+</b><span>years in events and communications</span></li>
+        <li><b>700+</b><span>attendees at my largest events</span></li>
+        <li><b>20+</b><span>events planned a year</span></li>
+        <li><b>9</b><span>job fairs in New York City</span></li>
+        <li><b>8</b><span>healthcare outreach events</span></li>
+        <li><b>15+</b><span>corporate events</span></li>
+        <li><b>50+</b><span>ad assets designed</span></li>
+        <li><b>2,000+</b><span>community members reached</span></li>
+        <li><b>4</b><span>languages spoken</span></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><b>10+</b><span>years in events and communications</span></li>
+        <li><b>700+</b><span>attendees at my largest events</span></li>
+        <li><b>20+</b><span>events planned a year</span></li>
+        <li><b>9</b><span>job fairs in New York City</span></li>
+        <li><b>8</b><span>healthcare outreach events</span></li>
+        <li><b>15+</b><span>corporate events</span></li>
+        <li><b>50+</b><span>ad assets designed</span></li>
+        <li><b>2,000+</b><span>community members reached</span></li>
+        <li><b>4</b><span>languages spoken</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pillars" id="work" aria-labelledby="whatido">
+    <div class="pillars-in">
+      <h2 id="whatido">My best work</h2>
+      <ul class="cards">
+        <li><a class="card" href="#events" title="Events showcase page coming soon">
+          <div class="ph"><video class="loop" src="events.mp4" poster="events-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="960" aria-label="Animated loop of Shad Hussain in a navy suit and headset, tablet in hand, presenting a lively evening event with a singer on stage, swaying lanterns and cheering guests"></video></div>
+          <h3>Events</h3>
+          <p>Twenty-plus events a year at Springdale International School, the largest for 700+ guests.</p>
+          <span class="more">View events</span>
+        </a></li>
+        <li><a class="card" href="#communications" title="Communications showcase page coming soon">
+          <div class="ph"><video class="loop" src="comms.mp4" poster="comms-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="960" aria-label="Animated loop of Shad Hussain in a navy suit glancing at his phone and presenting a campaign chart in a bright city office, with message and heart icons floating above him and his team at work"></video></div>
+          <h3>Communications</h3>
+          <p>Campaigns, briefings, speeches and social media that keep the public and partners informed.</p>
+          <span class="more">View communications</span>
+        </a></li>
+        <li><a class="card" href="#creative" title="Creative showcase page coming soon">
+          <div class="ph"><video class="loop" src="creative.mp4" poster="creative-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="960" aria-label="Animated loop of Shad Hussain in a navy suit holding a camera in a sunny creative studio while color swatches, a paintbrush, a film strip and a camera aperture orbit around him"></video></div>
+          <h3>Creative</h3>
+          <p>Design, photography and video, made in Photoshop, Illustrator and Premiere Pro.</p>
+          <span class="more">View creative work</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="journey" id="journey" aria-labelledby="journeyh">
+    <div class="journey-in">
+      <h2 id="journeyh">My journey so far</h2>
+      <ol class="route" reversed>
+              <li class="flight" aria-hidden="true"><span class="pip"></span></li>
+              <li class="stop here" style="--i:1" aria-current="step"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">September 2026 – Present</p><h3 class="org">New York State Senate</h3><span class="role">Roth Journalism Fellow</span><p class="what">Support legislative operations, event planning and constituent engagement.</p><span class="tag">I am here</span></div></li>
+              <li class="stop" style="--i:2"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">June 2025 – September 2026</p><h3 class="org">TransPerfect</h3><span class="role">Account Executive</span><p class="what">Coordinated tailored client events with internal event and creative teams.</p></div></li>
+              <li class="stop" style="--i:3"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">December 2024 – June 2025</p><h3 class="org">Workforce1, Grant Associates</h3><span class="role">Account Manager</span><p class="what">Ran 9 job fairs, from scheduling and logistics to on-site operations.</p></div></li>
+              <li class="stop flyfrom" style="--i:4"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">June 2024 – December 2024</p><h3 class="org">Complete Home Care Services</h3><span class="role">Marketing Coordinator</span><p class="what">Led 8 healthcare outreach events, from logistics to promotional materials.</p></div></li>
+              <li class="move" style="--i:5"><span class="jet"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><div class="txt"><span class="mv">Moved from Bangladesh to New York</span><span class="mvd">February 2024</span></div></li>
+              <li class="stop" style="--i:6"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">October 2022 – January 2024</p><h3 class="org">Springdale International School</h3><span class="role">Brand Manager</span><p class="what">Planned 20+ school events a year, the largest for 700+ guests.</p></div></li>
+              <li class="stop" style="--i:7"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">July 2020 – November 2021</p><h3 class="org">Turbine</h3><span class="role">Co-Founder</span><p class="what">Organized media events and interviews with government officials and industry leaders.</p></div></li>
+              <li class="stop" style="--i:8"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">February 2018 – July 2020</p><h3 class="org">KSRM Steel</h3><span class="role">Brand Associate</span><p class="what">Coordinated 15+ corporate events, executive visits and CSR programs.</p></div></li>
+              <li class="stop" style="--i:9"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">June 2016 – January 2018</p><h3 class="org">Xpercia Inc.</h3><span class="role">Junior HR Officer</span><p class="what">Supported planning for staff events and employee engagement programs.</p></div></li>
+            </ol>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="storyh">
+    <div class="story-in">
+      <h2 id="storyh">My story</h2>
+      <p>A personal essay about where I come from, what I have learned and <em>where I am headed.</em></p>
+      <div class="story-links"><a href="#my-journey" title="Essay page coming soon">Read my story in my own words</a><a href="#press" title="Press page coming soon">Read what the press says about me</a></div>
+    </div>
+  </section>
+
+<section class="ai" id="ai" aria-labelledby="aih">
+    <div class="ai-in">
+      <h2 id="aih">How I use <em>AI</em> responsibly</h2>
+      <div class="stage" aria-live="off">
+        <article class="scene on" data-label="Research">
+          <div class="s-copy">
+            <p class="kick fu" style="--d:0"><b>01</b> Research</p>
+            <h3><span class="ln"><span style="--d:150">Research,</span></span><span class="ln"><span style="--d:270">faster</span></span></h3>
+            <p class="s-body fu" style="--d:500">At the New York State Senate I use ChatGPT and Claude to gather and summarize sources, then check what matters myself.</p>
+            <ul class="chips fu" style="--d:650"><li>ChatGPT</li><li>Claude</li></ul>
+          </div>
+          <div class="s-vis" aria-hidden="true"><div class="doc"><i style="--w:92%;--k:0"></i><i style="--w:78%;--k:1"></i><i style="--w:96%;--k:2"></i><i style="--w:64%;--k:3"></i><i style="--w:88%;--k:4"></i><i style="--w:72%;--k:5"></i><i style="--w:90%;--k:6"></i><i style="--w:58%;--k:7"></i><span class="scan"></span><div class="note">Summary<span></span><span></span><span></span></div></div></div>
+        </article>
+        <article class="scene" data-label="Outreach">
+          <div class="s-copy">
+            <p class="kick fu" style="--d:0"><b>02</b> Outreach</p>
+            <h3><span class="ln"><span style="--d:150">Outreach</span></span><span class="ln"><span style="--d:270">at scale</span></span></h3>
+            <p class="s-body fu" style="--d:500">At TransPerfect I used agentic AI to run personalized client outreach, while I owned the conversations and relationships.</p>
+            <ul class="chips fu" style="--d:650"><li>Agentic AI</li></ul>
+          </div>
+          <div class="s-vis" aria-hidden="true"><div class="net"><span class="hub"></span><span class="ray" style="--a:0deg;--k:0"></span><span class="ray" style="--a:45deg;--k:1"></span><span class="ray" style="--a:90deg;--k:2"></span><span class="ray" style="--a:135deg;--k:3"></span><span class="ray" style="--a:180deg;--k:4"></span><span class="ray" style="--a:225deg;--k:5"></span><span class="ray" style="--a:270deg;--k:6"></span><span class="ray" style="--a:315deg;--k:7"></span></div></div>
+        </article>
+        <article class="scene" data-label="Creative">
+          <div class="s-copy">
+            <p class="kick fu" style="--d:0"><b>03</b> Creative</p>
+            <h3><span class="ln"><span style="--d:150">Portrait to</span></span><span class="ln"><span style="--d:270">animation</span></span></h3>
+            <p class="s-body fu" style="--d:500">The illustrations on this page started as my own portrait. I directed Google Flow to redraw it and Veo to bring it to life.</p>
+            <ul class="chips fu" style="--d:650"><li>Google Flow</li><li>Veo</li></ul>
+          </div>
+          <div class="s-vis" aria-hidden="true"><div class="chain">
+            <figure class="fu" style="--d:400"><div class="fr"><img src="hero.jpg" alt="" style="object-position:54% 30%"></div><figcaption>Photo</figcaption></figure>
+            <span class="ar fu" style="--d:700">&rarr;</span>
+            <figure class="fu" style="--d:900"><div class="fr"><img src="events.jpg" alt=""></div><figcaption>Flow</figcaption></figure>
+            <span class="ar fu" style="--d:1200">&rarr;</span>
+            <figure class="fu" style="--d:1400"><div class="fr"><video class="loop" src="events.mp4" poster="events-poster.jpg" muted loop playsinline preload="none"></video></div><figcaption>Veo</figcaption></figure>
+          </div></div>
+        </article>
+        <article class="scene" data-label="This site">
+          <div class="s-copy">
+            <p class="kick fu" style="--d:0"><b>04</b> This website</p>
+            <h3><span class="ln"><span style="--d:150">Built with</span></span><span class="ln"><span style="--d:270">Claude</span></span></h3>
+            <p class="s-body fu" style="--d:500">I designed this site in conversation with Claude. Every choice, from the fonts and the red to the photos and the words, was mine.</p>
+            <ul class="chips fu" style="--d:650"><li>Claude</li></ul>
+          </div>
+          <div class="s-vis" aria-hidden="true">
+            <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="pg"><div class="b1" style="--k:0"></div><div class="b2" style="--k:1"></div><div class="b3" style="--k:2"></div><div class="b4" style="--k:3"></div></div></div>
+            <div class="chat"><span style="--k:0">Make the headline bigger.</span><span style="--k:1">Use the red sparingly.</span></div>
+          </div>
+        </article>
+        <article class="scene craft" data-label="The craft">
+          <div class="s-copy">
+            <p class="kick fu" style="--d:0"><b>05</b> The craft</p>
+            <h3><span class="ln"><span style="--d:150">AI speeds me up.</span></span><span class="ln"><span style="--d:270">The craft is <em>mine.</em></span></span></h3>
+            <p class="s-body fu" style="--d:600">My photography, design and video editing are done by hand.</p>
+            <ul class="chips fu" style="--d:750"><li>Lightroom</li><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li></ul>
+          </div>
+        </article>
+        <button type="button" class="arw arw-prev" aria-label="Previous scene"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button type="button" class="arw arw-next" aria-label="Next scene"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="stage-bar" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="ai-nav">
+        <ol>
+          <li><button type="button" aria-current="true"><span class="track"><i></i></span><span class="t">Research</span></button></li>
+          <li><button type="button"><span class="track"><i></i></span><span class="t">Outreach</span></button></li>
+          <li><button type="button"><span class="track"><i></i></span><span class="t">Creative</span></button></li>
+          <li><button type="button"><span class="track"><i></i></span><span class="t">This site</span></button></li>
+          <li><button type="button"><span class="track"><i></i></span><span class="t">The craft</span></button></li>
+        </ol>
+        <button type="button" class="pp" aria-label="Pause animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contacth">
+    <div class="contact-in">
+      <h2 id="contacth">Contact</h2>
+      <p class="big">Hiring? <em>Let's talk.</em></p>
+      <a class="mail" href="mailto:shadhussainnyc@gmail.com">shadhussainnyc@gmail.com</a>
+      <div class="meta">
+        <span>Based in New York</span>
+        <a href="https://www.linkedin.com/in/hussainshad013/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/shadhussainnyc/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@ShadHussainNYC" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="foot-in"><span>&copy; 2026 Shad Hussain</span><span>Events, Communications and Creative Production. New York.</span></div></footer>
+<script>
+(function(){
+  var sec=document.querySelector('.ai');if(!sec)return;
+  var scenes=[].slice.call(sec.querySelectorAll('.scene')),btns=[].slice.call(sec.querySelectorAll('.ai-nav ol button')),pp=sec.querySelector('.pp');
+  var DUR=6500,i=0,t=null,visible=false,userPaused=false;
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sec.style.setProperty('--dur',DUR+'ms');
+  function vids(on){scenes.forEach(function(s,k){s.querySelectorAll('video').forEach(function(v){if(on&&k===i&&!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})})}
+  function show(n){
+    i=(n+scenes.length)%scenes.length;
+    scenes.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    btns.forEach(function(b,k){
+      b.classList.toggle('done',k<i);
+      if(k===i){b.setAttribute('aria-current','true');var tr=b.querySelector('.track i');tr.style.animation='none';void tr.offsetWidth;tr.style.animation=''}
+      else b.removeAttribute('aria-current');
+    });
+    var sb=sec.querySelector('.stage-bar i');sb.classList.remove('run');void sb.offsetWidth;if(!rm&&!userPaused)sb.classList.add('run');
+    vids(true);schedule();
+  }
+  function running(){return visible&&!userPaused&&!rm&&!document.hidden}
+  function schedule(){clearTimeout(t);sec.classList.toggle('paused',!running());if(running())t=setTimeout(function(){show(i+1)},DUR)}
+  btns.forEach(function(b,k){b.addEventListener('click',function(){show(k)})});
+  sec.querySelector('.arw-prev').addEventListener('click',function(){show(i-1)});
+  sec.querySelector('.arw-next').addEventListener('click',function(){show(i+1)});
+  function setPP(){pp.setAttribute('aria-label',userPaused?'Play animation':'Pause animation');pp.innerHTML=userPaused?'<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 2l9 5-9 5z"/></svg>':'<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>'}
+  pp.addEventListener('click',function(){userPaused=!userPaused;setPP();show(i)});
+  if(rm){userPaused=true;setPP()}
+  document.addEventListener('visibilitychange',schedule);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)show(i);else{clearTimeout(t);vids(false)}},{threshold:.35}).observe(sec)}else{visible=true}
+  show(0);
+})();
+</script>
+
+<script>
+(function(){
+  function place(){
+    var r=document.querySelector('.route'),f=r&&r.querySelector('.flight'),from=r&&r.querySelector('.flyfrom .dot');
+    if(!f||!from)return;
+    var li=from.closest('li'),next=li.nextElementSibling;
+    while(next&&!next.classList.contains('stop'))next=next.nextElementSibling;
+    if(!next)return;
+    var to=next.querySelector('.dot'),rb=r.getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+    f.style.top=(a.top+a.height/2-rb.top)+'px';
+    f.style.height=((b.top+b.height/2)-(a.top+a.height/2))+'px';
+    f.classList.add('ready');
+  }
+  window.addEventListener('resize',place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+  document.addEventListener('DOMContentLoaded',place);place();
+})();
+</script>
+
+
+
+
+<script>
+(function(){
+  var b=document.getElementById('burger'), m=document.getElementById('menu');
+  function set(open){m.hidden=!open;b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.style.overflow=open?'hidden':'';}
+  b.addEventListener('click',function(){set(m.hidden)});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+})();
+</script>
+
+<script>
+(function(){
+  var j=document.querySelector('.journey');
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!j||rm||!('IntersectionObserver' in window))return;
+  if(j.getBoundingClientRect().top<window.innerHeight)return;
+  j.classList.add('armed');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){j.classList.add('go');io.disconnect();}})},{threshold:.25});
+  io.observe(j);
+})();
+</script>
+<script>
+(function(){
+  var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  if(mq&&mq.matches){document.querySelectorAll('video.loop').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
+})();
+</script>
+</body>
+</html>

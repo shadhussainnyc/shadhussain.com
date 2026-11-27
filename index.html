@@ -256,7 +256,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ph{position:relative;aspect-ratio:3/4;max-width:100%;background:#F2F2F2;overflow:hidden;
   background-image:repeating-linear-gradient(135deg,transparent 0 16px,#E3E3E3 16px 17px);transition:transform .4s}
 .ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph span{position:absolute;left:12px;bottom:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-w);background:var(--white);padding:4px 8px}
 .card:hover .ph,.card:focus-visible .ph{transform:scale(1.08);z-index:2}
 .card h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(36px,3.6vw,52px);line-height:1.1;margin:0;text-wrap:balance}
 .card p{margin:0;color:var(--grey-w);max-width:34ch}
@@ -325,6 +324,77 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .next{background:var(--white);padding-block:56px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);color:var(--grey-w);font-size:14px;text-align:center}
 .next b{display:block;font-family:var(--head);font-weight:400;font-size:28px;color:var(--black);letter-spacing:.02em;text-transform:uppercase}
+/* motion graphics for the three work cards */
+.mg{position:absolute;inset:0;background:var(--black);color:var(--white);overflow:hidden;container-type:size;font-family:var(--body)}
+.mg *{box-sizing:border-box}
+.mg .m-tag{position:absolute;left:7cqw;top:6cqw;font-size:max(10px,3.2cqw);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9A9A9A;display:flex;align-items:center;gap:2.4cqw}
+.mg .m-tag i{width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--red);animation:mgBlink 1.6s steps(1) infinite}
+@keyframes mgBlink{50%{opacity:0}}
+.mg .m-big{position:absolute;left:7cqw;bottom:6cqw;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1;font-size:19cqw;letter-spacing:.005em}
+.mg .sub{display:block;font-family:var(--body);font-weight:500;font-size:max(10px,3.2cqw);letter-spacing:.14em;color:#9A9A9A;margin-top:2.6cqw}
+
+/* 01 events: a venue fills up */
+.mg-ev .m-stage{position:absolute;left:12cqw;right:12cqw;top:22cqh;height:1.4cqw;background:var(--red)}
+.mg-ev .beam{position:absolute;left:50%;top:-6cqh;width:70cqw;height:30cqh;margin-left:-35cqw;transform-origin:50% 0;
+  background:linear-gradient(to bottom,rgba(255,255,255,.22),rgba(255,255,255,0));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
+  animation:mgSweep 8s ease-in-out infinite}
+@keyframes mgSweep{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+.mg-ev .seats{position:absolute;left:10cqw;right:10cqw;top:30cqh;height:36cqh;
+  --dot:radial-gradient(circle,currentColor 0 34%,transparent 38%);background-size:calc(80cqw/12) calc(36cqh/9)}
+.mg-ev .seats.empty{color:#2A2A2A;background-image:var(--dot)}
+.mg-ev .seats.full{color:var(--white);background-image:var(--dot);clip-path:inset(100% 0 0 0);animation:mgFill 8s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes mgFill{0%{clip-path:inset(100% 0 0 0);opacity:1}55%,88%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.mg-ev .count{--n:700;counter-reset:n var(--n);animation:mgCount 8s cubic-bezier(.5,0,.3,1) infinite}
+.mg-ev .count::before{content:counter(n) "+"}
+@keyframes mgCount{0%{--n:0}55%,100%{--n:700}}
+
+/* 02 communications: one message, every channel */
+.mg-co .rings{position:absolute;left:50%;top:38cqh;width:0;height:0}
+.mg-co .rings b{position:absolute;left:-6cqw;top:-6cqw;width:12cqw;height:12cqw;border-radius:50%;border:.5cqw solid #fff;opacity:0;animation:mgRing 3.6s cubic-bezier(.2,.6,.3,1) infinite}
+.mg-co .rings b:nth-child(2){animation-delay:1.2s}.mg-co .rings b:nth-child(3){animation-delay:2.4s}
+@keyframes mgRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(8);opacity:0}}
+.mg-co .core{position:absolute;left:50%;top:38cqh;width:8cqw;height:8cqw;margin:-4cqw 0 0 -4cqw;border-radius:50%;background:var(--red);animation:mgPulse 1.2s ease-in-out infinite}
+@keyframes mgPulse{50%{transform:scale(1.25)}}
+.mg-co .ch{position:absolute;font-size:max(10px,3.2cqw);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.25;animation:mgCh 3.6s ease-in-out infinite}
+@keyframes mgCh{0%,100%{opacity:.25}20%,40%{opacity:1}}
+.mg-co .m-big{height:19cqw;overflow:hidden}
+.mg-co .words{display:block;animation:mgWords 10s cubic-bezier(.7,0,.2,1) infinite}
+.mg-co .words span{display:block;height:19cqw}
+@keyframes mgWords{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-19cqw)}50%,68%{transform:translateY(-38cqw)}75%,93%{transform:translateY(-57cqw)}100%{transform:translateY(-76cqw)}}
+
+/* 03 creative: through the viewfinder */
+.mg-cr .m-big{height:19cqw;overflow:hidden}
+.mg-cr .words{display:block;animation:mgWords3 7.8s cubic-bezier(.7,0,.2,1) infinite}
+.mg-cr .words span{display:block;height:19cqw}
+@keyframes mgWords3{0%,16%{transform:translateY(0)}18.5%,49.5%{transform:translateY(-19cqw)}52%,83%{transform:translateY(-38cqw)}85.5%,100%{transform:translateY(-57cqw)}}
+.mg-cr .vf{position:absolute;left:8cqw;right:8cqw;top:16cqh;height:50cqh}
+.mg-cr .vf .c{position:absolute;width:9cqw;height:9cqw;border:0 solid #fff}
+.mg-cr .vf .c1{left:0;top:0;border-width:.7cqw 0 0 .7cqw}.mg-cr .vf .c2{right:0;top:0;border-width:.7cqw .7cqw 0 0}
+.mg-cr .vf .c3{left:0;bottom:0;border-width:0 0 .7cqw .7cqw}.mg-cr .vf .c4{right:0;bottom:0;border-width:0 .7cqw .7cqw 0}
+.mg-cr .grid{position:absolute;inset:0;background:
+  linear-gradient(#fff,#fff) 33.33% 0/1px 100% no-repeat,linear-gradient(#fff,#fff) 66.66% 0/1px 100% no-repeat,
+  linear-gradient(#fff,#fff) 0 33.33%/100% 1px no-repeat,linear-gradient(#fff,#fff) 0 66.66%/100% 1px no-repeat;opacity:.18}
+.mg-cr .subj{position:absolute;left:66.66%;top:33.33%;width:22cqw;height:22cqw;margin:-11cqw 0 0 -11cqw;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#3a3a3a,#161616 70%);animation:mgDrift 2.6s ease-in-out infinite}
+@keyframes mgDrift{0%{transform:translate(-14cqw,10cqw)}40%,100%{transform:translate(0,0)}}
+.mg-cr .focus{position:absolute;left:66.66%;top:33.33%;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw;border:.6cqw solid #fff;animation:mgFocus 2.6s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes mgFocus{0%,30%{transform:scale(1.9);opacity:0;border-color:#fff}42%{transform:scale(1);opacity:1;border-color:#fff}46%,100%{transform:scale(1);opacity:1;border-color:var(--red)}}
+.mg-cr .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:mgFlash 2.6s linear infinite}
+@keyframes mgFlash{0%,52%{opacity:0}53%{opacity:.9}60%,100%{opacity:0}}
+.mg-cr .m-meta{position:absolute;left:8cqw;right:8cqw;top:69cqh;display:flex;justify-content:space-between;font-size:max(10px,3.2cqw);font-weight:500;letter-spacing:.1em;color:#9A9A9A}
+.mg-cr .m-meta b{color:#fff;font-weight:600}
+.mg-cr .scale{position:absolute;left:8cqw;right:8cqw;top:12cqh;height:2cqh;background:repeating-linear-gradient(90deg,#555 0 1px,transparent 1px 4cqw)}
+.mg-cr .scale i{position:absolute;top:-.6cqh;width:1.2cqw;height:3.2cqh;background:var(--red);left:50%;animation:mgMeter 2.6s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes mgMeter{0%{left:12%}35%{left:74%}46%,100%{left:50%}}
+
+@media (prefers-reduced-motion: reduce){
+  .mg *,.mg *::before{animation:none!important}
+  .mg-ev .seats.full{clip-path:none}
+  .mg-co .rings b{opacity:.15;transform:scale(3)}
+  .mg-cr .focus{border-color:var(--red)}
+}
+
 </style>
 </head>
 <body>
@@ -385,19 +455,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <h2 id="whatido">My best work</h2>
       <ul class="cards">
         <li><a class="card" href="#events" title="Events showcase page coming soon">
-          <div class="ph"><video class="loop" src="events.mp4" poster="events-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="960" aria-label="Animated loop of Shad Hussain in a navy suit and headset, tablet in hand, presenting a lively evening event with a singer on stage, swaying lanterns and cheering guests"></video></div>
+          <div class="ph"><div class="mg mg-ev" role="img" aria-label="Animation: a stage lights up and the seats of a venue fill, counting up to 700 plus guests">
+            <span class="m-tag"><i></i>Events</span><span class="beam"></span><span class="m-stage"></span><span class="seats empty"></span><span class="seats full"></span>
+            <span class="m-big"><span class="count"></span><span class="sub">Guests at my largest event</span></span></div></div>
           <h3>Events</h3>
           <p>Twenty-plus events a year at Springdale International School, the largest for 700+ guests.</p>
           <span class="more">View events</span>
         </a></li>
         <li><a class="card" href="#communications" title="Communications showcase page coming soon">
-          <div class="ph"><video class="loop" src="comms.mp4" poster="comms-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="960" aria-label="Animated loop of Shad Hussain in a navy suit glancing at his phone and presenting a campaign chart in a bright city office, with message and heart icons floating above him and his team at work"></video></div>
+          <div class="ph"><div class="mg mg-co" role="img" aria-label="Animation: one message pulses out to press, social media, partners and the public, as the words campaigns, briefings, speeches and social cycle">
+            <span class="m-tag"><i></i>Communications</span><span class="rings"><b></b><b></b><b></b></span><span class="core"></span>
+            <span class="ch" style="left:9cqw;top:24cqh;animation-delay:0s">Press</span><span class="ch" style="right:9cqw;top:24cqh;animation-delay:.6s">Social</span><span class="ch" style="left:9cqw;top:52cqh;animation-delay:1.2s">Partners</span><span class="ch" style="right:9cqw;top:52cqh;animation-delay:1.8s">Public</span>
+            <span class="m-big"><span class="words"><span>Campaigns</span><span>Briefings</span><span>Speeches</span><span>Social</span><span>Campaigns</span></span></span></div></div>
           <h3>Communications</h3>
           <p>Campaigns, briefings, speeches and social media that keep the public and partners informed.</p>
           <span class="more">View communications</span>
         </a></li>
         <li><a class="card" href="#creative" title="Creative showcase page coming soon">
-          <div class="ph"><video class="loop" src="creative.mp4" poster="creative-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="960" aria-label="Animated loop of Shad Hussain in a navy suit holding a camera in a sunny creative studio while color swatches, a paintbrush, a film strip and a camera aperture orbit around him"></video></div>
+          <div class="ph"><div class="mg mg-cr" role="img" aria-label="Animation: a camera viewfinder tracks a subject onto the rule of thirds, locks focus and takes the shot, as the words photo, design and video cycle">
+            <span class="m-tag"><i></i>Creative</span><span class="scale"><i></i></span>
+            <div class="vf"><span class="grid"></span><span class="subj"></span><span class="focus"></span><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span></div>
+            <div class="m-meta"><span>ISO <b>100</b></span><span><b>1/250</b></span><span><b>f/2.8</b></span></div><span class="flash"></span>
+            <span class="m-big"><span class="words"><span>Photo</span><span>Design</span><span>Video</span><span>Photo</span></span></span></div></div>
           <h3>Creative</h3>
           <p>Design, photography and video, made in Photoshop, Illustrator and Premiere Pro.</p>
           <span class="more">View creative work</span>
@@ -458,7 +537,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="s-copy">
             <p class="kick fu" style="--d:0"><b>03</b> Creative</p>
             <h3><span class="ln"><span style="--d:150">Portrait to</span></span><span class="ln"><span style="--d:270">animation</span></span></h3>
-            <p class="s-body fu" style="--d:500">The illustrations on this page started as my own portrait. I directed Google Flow to redraw it and Veo to bring it to life.</p>
+            <p class="s-body fu" style="--d:500">These illustrations started as my own portrait. I directed Google Flow to redraw it and Veo to bring it to life.</p>
             <ul class="chips fu" style="--d:650"><li>Google Flow</li><li>Veo</li></ul>
           </div>
           <div class="s-vis" aria-hidden="true"><div class="chain">

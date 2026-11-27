@@ -292,9 +292,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .move .mv{text-wrap:balance;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);line-height:22px}
 .move .mvd{font-size:13px;color:var(--grey-b);margin-top:2px}
 /* flight: dashed track between the last Bangladesh stop and the first New York stop, placed by script */
-.route li.flight{position:absolute;display:none;left:calc(var(--lx) + .5px);width:0;border-left:3px dashed var(--grey-b);padding:0;opacity:1;transform:none}
+.route li.flight{position:absolute;display:none;left:calc(var(--lx) + .5px);width:3px;border:0;background:repeating-linear-gradient(to bottom,var(--grey-b) 0 6px,transparent 6px 12px);padding:0;opacity:1;transform:none}
 .route li.flight.ready{display:block}
-.flight .pip{position:absolute;left:-6.5px;bottom:0;width:10px;height:10px;margin-bottom:-5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(210,31,60,.25);animation:flypip 2.8s cubic-bezier(.45,0,.25,1) infinite}
+.flight .pip{position:absolute;left:-3.5px;bottom:0;width:10px;height:10px;margin-bottom:-5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(210,31,60,.25);animation:flypip 2.8s cubic-bezier(.45,0,.25,1) infinite}
 .move .jet{grid-column:1;grid-row:1;position:relative;z-index:2;width:22px;height:24px;margin-top:-1px;color:var(--grey-b);background:var(--black);padding:2px 0}
 .move .jet svg{display:block;width:22px;height:20px}
 @keyframes flypip{0%{bottom:0;opacity:0}10%{opacity:1}85%{opacity:1}100%{bottom:100%;opacity:0}}
@@ -345,10 +345,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mg-ev .seats.empty{color:#2A2A2A;background-image:var(--dot)}
 .mg-ev .seats.full{color:var(--white);background-image:var(--dot);clip-path:inset(100% 0 0 0);animation:mgFill 8s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes mgFill{0%{clip-path:inset(100% 0 0 0);opacity:1}55%,88%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
-@property --n{syntax:'<integer>';inherits:false;initial-value:0}
-.mg-ev .count{--n:700;counter-reset:n var(--n);animation:mgCount 8s cubic-bezier(.5,0,.3,1) infinite}
-.mg-ev .count::before{content:counter(n) "+"}
-@keyframes mgCount{0%{--n:0}55%,100%{--n:700}}
+.mg-ev .count{font-variant-numeric:tabular-nums}
 
 /* 02 communications: one message, every channel */
 .mg-co .rings{position:absolute;left:50%;top:38cqh;width:0;height:0}
@@ -458,7 +455,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <li><a class="card" href="#events" title="Events showcase page coming soon">
           <div class="ph"><div class="mg mg-ev" role="img" aria-label="Animation: a stage lights up and the seats of a venue fill, counting up to 700 plus guests">
             <span class="m-tag"><i></i>Events</span><span class="beam"></span><span class="m-stage"></span><span class="seats empty"></span><span class="seats full"></span>
-            <span class="m-big"><span class="count"></span><span class="sub">Guests at my largest event</span></span></div></div>
+            <span class="m-big"><span class="count">700+</span><span class="sub">Guests at my largest event</span></span></div></div>
           <h3>Events</h3>
           <p>Twenty-plus events a year at Springdale International School, the largest for 700+ guests.</p>
           <span class="more">View events</span>
@@ -681,6 +678,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 (function(){
   var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
   if(mq&&mq.matches){document.querySelectorAll('video.loop').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
+})();
+</script>
+<script>
+(function(){
+  /* Events card: count 0 to 700 over 4.4s, hold, repeat every 8s (JS so it works on every phone browser) */
+  var el=document.querySelector('.mg-ev .count');if(!el)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  var t0=performance.now(),last=-1;
+  function tick(now){
+    var t=((now-t0)%8000)/4400,v=t>=1?700:Math.round(ease(t)*700);
+    if(v!==last){el.textContent=v+'+';last=v}
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>

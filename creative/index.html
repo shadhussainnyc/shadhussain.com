@@ -437,7 +437,7 @@ document.documentElement.classList.add('js');
 
   // before/after
   var ba=document.getElementById('ba'),rr=document.getElementById('baR');
-  function setX(){ba.style.setProperty('--x',(100-rr.value)+'%')}
+  function setX(){ba.style.setProperty('--x',rr.value+'%')}
   rr.addEventListener('input',setX);setX();
 
   // lightbox

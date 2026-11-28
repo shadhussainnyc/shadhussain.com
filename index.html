@@ -207,6 +207,110 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .doc i,.doc .scan,.hub,.ray::after,.ai-nav .track i{animation:none!important}
 }
 
+/* ===== AI section motion v2: faster pace, yellow wipe, kinetic type, bigger yellow visuals ===== */
+.stage{--px:0;--py:0}
+.scene{transition:none}
+.scene.on{transition:none}
+.scene::before{content:attr(data-n);position:absolute;right:max(var(--edge),40px);bottom:-6%;font-family:var(--head);font-size:clamp(220px,34vw,560px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(244,244,242,.09);pointer-events:none;opacity:0;transform:translate3d(calc(12% + var(--px) * -18px),calc(var(--py) * -12px),0)}
+.scene.on::before{opacity:1;transform:translate3d(calc(var(--px) * -18px),calc(var(--py) * -12px),0);transition:opacity .5s,transform .9s cubic-bezier(.16,.9,.2,1)}
+.s-copy,.s-vis{position:relative;z-index:1}
+.s-vis{transform:translate3d(calc(var(--px) * 16px),calc(var(--py) * 12px),0);transition:transform .25s ease-out}
+.ln>span{transform:translateY(115%) skewY(7deg);transform-origin:left top}
+.on .ln>span{transform:none;transition:transform .55s cubic-bezier(.16,.9,.2,1) calc(var(--d,0) * .55ms)}
+.on .fu{transition:opacity .4s calc(var(--d,0) * .55ms),transform .45s cubic-bezier(.16,.9,.2,1) calc(var(--d,0) * .55ms)}
+.fu{transform:translateY(22px)}
+.kick b{color:var(--red)}
+/* yellow wipe between scenes */
+.wipe{position:absolute;inset:0;z-index:4;background:var(--red);transform:translateX(-101%);pointer-events:none}
+.wipe.go{animation:wipe .72s cubic-bezier(.7,0,.25,1) both}
+@keyframes wipe{0%{transform:translateX(-101%)}45%,55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+/* 01 research: bigger, lines fly in and get marked yellow */
+.doc{width:min(100%,520px);padding:32px 30px;gap:15px;background:#1c1c1c;border-color:#333}
+.doc i{height:11px;opacity:0;transform:translateX(60px)}
+.on .doc i{opacity:1;transform:none;transition:opacity .3s calc(var(--k) * 70ms + 150ms),transform .45s cubic-bezier(.16,.9,.2,1) calc(var(--k) * 70ms + 150ms);animation:hl2 .5s calc(var(--k) * 140ms + 750ms) both}
+@keyframes hl2{from{background:#2c2c2c}to{background:var(--red)}}
+.doc .scan{display:none}
+.note{background:var(--white);color:#0A0A0A;width:60%;right:-8%;bottom:-12%;transform:scale(.6) rotate(-6deg);opacity:0;transform-origin:80% 80%}
+.note span{background:#0A0A0A}
+.on .note{transform:rotate(-3deg);opacity:1;transition:transform .5s cubic-bezier(.3,1.6,.4,1) 1.9s,opacity .2s 1.9s}
+/* 02 outreach: bigger burst, nodes light up yellow */
+.net{width:min(100%,540px)}
+.hub{width:30px;height:30px;margin:-15px}
+.ray{background:#3a3a3a}
+.on .ray{transition:transform .45s calc(var(--k) * 55ms + 120ms) cubic-bezier(.16,.9,.2,1)}
+.ray::before{width:16px;height:16px;right:-11px;top:-10px}
+.on .ray::before{animation:lit .35s calc(var(--k) * 160ms + 650ms) both}
+@keyframes lit{0%{transform:scale(1)}50%{transform:scale(1.6);background:var(--red);border-color:var(--red)}100%{transform:scale(1);background:var(--red);border-color:var(--red)}}
+.on .ray::after{animation:send 1.3s calc(var(--k) * 160ms + 500ms) ease-in infinite}
+/* 03 creative: frames pop in large */
+.chain{gap:14px}
+.chain figure{transform:translateY(40px) scale(.86) rotate(-3deg)}
+.on .chain figure{transform:none;transition:opacity .35s calc(var(--d,0) * .55ms),transform .6s cubic-bezier(.3,1.5,.4,1) calc(var(--d,0) * .55ms)}
+.chain .ar{font-size:40px}
+.chain .fr{box-shadow:0 0 0 1px #333}
+.on .chain figure:last-child .fr{box-shadow:0 0 0 3px var(--red)}
+/* 04 this site: page builds fast, yellow chat bubble */
+.browser{width:min(100%,560px)}
+.pg .b1{height:120px;background:#181818 url(hero-v5-1200.webp) 60% 20%/cover}
+.on .browser .pg div{transition:transform .35s calc(var(--k) * 140ms + 250ms) cubic-bezier(.16,.9,.2,1)}
+.pg .b2{background:var(--red)}
+.chat span:first-child{background:var(--red);color:#0A0A0A}
+.on .chat span{transition:opacity .3s calc(var(--k) * 450ms + 900ms),transform .4s cubic-bezier(.3,1.5,.4,1) calc(var(--k) * 450ms + 900ms)}
+.chat span{transform:translateY(14px) scale(.8)}
+/* 05 craft: oversized statement */
+.scene.craft h3{font-size:clamp(56px,8.4vw,150px)}
+@media (max-width:820px){
+  .scene::before{font-size:62vw;bottom:auto;top:30%;right:var(--edge)}
+  .doc{padding:22px 20px;gap:11px}
+  .net{width:min(86%,340px)}
+  .scene.craft h3{font-size:44px}
+}
+@media (prefers-reduced-motion: reduce){
+  .wipe{display:none}
+  .scene::before,.s-vis,.doc i,.note,.chain figure{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}
+  .on .ray::before{animation:none}
+}
+
+/* ambient motion: elements keep moving while a scene is on */
+.stage::before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(244,244,242,.025) 46px 48px);animation:drift 14s linear infinite;pointer-events:none}
+@keyframes drift{to{transform:translateX(96px)}}
+.on.scene::before{animation:numfloat 6s ease-in-out infinite alternate}
+@keyframes numfloat{from{translate:0 0}to{translate:-3% 4%}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@keyframes bob2{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 10px;rotate:1.5deg}}
+/* research: page bobs, a marker keeps sweeping, summary card wobbles */
+.on .doc{animation:bob 3.2s ease-in-out infinite}
+.doc::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--red);box-shadow:0 0 22px 2px var(--red);top:0;opacity:0}
+.on .doc::after{animation:sweep 1.8s 1.4s ease-in-out infinite}
+@keyframes sweep{0%{top:6%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:94%;opacity:0}}
+.on .note{animation:bob2 2.6s 2.4s ease-in-out infinite}
+/* outreach: network spins slowly, nodes keep pulsing */
+.on .net{animation:spin 22s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.on .ray::before{animation:lit .35s calc(var(--k) * 160ms + 650ms) both,pulse 1.6s calc(var(--k) * 200ms + 2s) ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,192,0,.6)}60%{box-shadow:0 0 0 12px rgba(255,192,0,0)}}
+/* creative: frames float on different beats, arrows push forward */
+.on .chain figure:nth-of-type(1) .fr{animation:bob 3s ease-in-out infinite}
+.on .chain figure:nth-of-type(2) .fr{animation:bob 3s .5s ease-in-out infinite}
+.on .chain figure:nth-of-type(3) .fr{animation:bob 3s 1s ease-in-out infinite}
+.on .chain .ar{animation:nudge .9s ease-in-out infinite}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:8px 0}}
+/* this site: browser floats, a cursor clicks around the page */
+.on .browser{animation:bob 3.4s ease-in-out infinite}
+.browser{position:relative}
+.browser::after{content:"";position:absolute;width:22px;height:22px;left:30%;top:40%;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l16 10-7 1.5L9.5 21z' fill='%23F4F4F2' stroke='%230A0A0A' stroke-width='1.5'/%3E%3C/svg%3E");opacity:0;z-index:2}
+.on .browser::after{animation:cursor 3.6s 1.2s ease-in-out infinite}
+@keyframes cursor{0%{opacity:0;left:70%;top:85%}10%{opacity:1}35%{left:22%;top:30%;scale:1}40%{scale:.8}45%{scale:1}70%{left:60%;top:66%;scale:1}75%{scale:.8}80%{scale:1}100%{left:70%;top:85%;opacity:1}}
+.on .chat span{animation:bob 2.8s calc(var(--k) * 700ms + 1.8s) ease-in-out infinite}
+/* craft: yellow word glows, chips float */
+.on.craft h3 em{display:inline-block;animation:throbw 1.6s 1s ease-in-out infinite}
+@keyframes throbw{0%,100%{scale:1}50%{scale:1.06}}
+.on.craft .chips li{animation:bob 2.4s ease-in-out infinite}
+.on.craft .chips li:nth-child(2){animation-delay:.3s}.on.craft .chips li:nth-child(3){animation-delay:.6s}.on.craft .chips li:nth-child(4){animation-delay:.9s}
+@media (prefers-reduced-motion: reduce){
+  .stage::before,.on.scene::before,.on .doc,.on .doc::after,.on .note,.on .net,.on .ray::before,.on .chain .fr,.on .chain .ar,.on .browser,.on .browser::after,.on .chat span,.on.craft h3 em,.on.craft .chips li{animation:none!important}
+}
+
 
 /* contact */
 .contact{background:var(--alt);color:var(--white);padding-block:clamp(80px,11vw,160px);padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
@@ -585,12 +689,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="s-copy">
             <p class="kick fu" style="--d:0"><b>04</b> This website</p>
             <h3><span class="ln"><span style="--d:150">Built with</span></span><span class="ln"><span style="--d:270">Claude</span></span></h3>
-            <p class="s-body fu" style="--d:500">I designed this site in conversation with Claude. Every choice, from the fonts and the red to the photos and the words, was mine.</p>
+            <p class="s-body fu" style="--d:500">I designed this site in conversation with Claude. Every choice, from the fonts and the yellow to the photos and the words, was mine.</p>
             <ul class="chips fu" style="--d:650"><li>Claude</li></ul>
           </div>
           <div class="s-vis" aria-hidden="true">
             <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="pg"><div class="b1" style="--k:0"></div><div class="b2" style="--k:1"></div><div class="b3" style="--k:2"></div><div class="b4" style="--k:3"></div></div></div>
-            <div class="chat"><span style="--k:0">Make the headline bigger.</span><span style="--k:1">Use the red sparingly.</span></div>
+            <div class="chat"><span style="--k:0">Make the headline bigger.</span><span style="--k:1">Use the yellow sparingly.</span></div>
           </div>
         </article>
         <article class="scene craft" data-label="The craft">
@@ -604,6 +708,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <button type="button" class="arw arw-prev" aria-label="Previous scene"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         <button type="button" class="arw arw-next" aria-label="Next scene"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         <div class="stage-bar" aria-hidden="true"><i></i></div>
+        <div class="wipe" aria-hidden="true"></div>
       </div>
       <div class="ai-nav">
         <ol>
@@ -638,13 +743,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 (function(){
   var sec=document.querySelector('.ai');if(!sec)return;
   var scenes=[].slice.call(sec.querySelectorAll('.scene')),btns=[].slice.call(sec.querySelectorAll('.ai-nav ol button')),pp=sec.querySelector('.pp');
-  var DUR=6500,i=0,t=null,visible=false,userPaused=false;
+  var DUR=4200,i=0,t=null,visible=false,userPaused=false;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   sec.style.setProperty('--dur',DUR+'ms');
   function vids(on){scenes.forEach(function(s,k){s.querySelectorAll('video').forEach(function(v){if(on&&k===i&&!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})})}
+  var wipe=sec.querySelector('.wipe'),first=true,wt=null;
+  scenes.forEach(function(s,k){s.setAttribute('data-n','0'+(k+1))});
+  function swap(){scenes.forEach(function(s,k){s.classList.toggle('on',k===i)})}
   function show(n){
+    var same=((n+scenes.length)%scenes.length)===i;
     i=(n+scenes.length)%scenes.length;
-    scenes.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    clearTimeout(wt);
+    if(first||rm||!wipe||same){swap();first=false}
+    else{scenes.forEach(function(s){s.classList.remove('on')});wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');wt=setTimeout(swap,340)}
     btns.forEach(function(b,k){
       b.classList.toggle('done',k<i);
       if(k===i){b.setAttribute('aria-current','true');var tr=b.querySelector('.track i');tr.style.animation='none';void tr.offsetWidth;tr.style.animation=''}
@@ -663,6 +774,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   if(rm){userPaused=true;setPP()}
   document.addEventListener('visibilitychange',schedule);
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)show(i);else{clearTimeout(t);vids(false)}},{threshold:.35}).observe(sec)}else{visible=true}
+  var stg=sec.querySelector('.stage');
+  if(!rm&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    stg.addEventListener('pointermove',function(e){var r=stg.getBoundingClientRect();stg.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));stg.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+    stg.addEventListener('pointerleave',function(){stg.style.setProperty('--px',0);stg.style.setProperty('--py',0)});
+  }
   show(0);
 })();
 </script>

@@ -21,7 +21,7 @@
 @font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/poppins-500.woff2) format('woff2')}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Photography by Shad Hussain","url":"https://www.shadhussain.com/photography/","about":"Self-portraits, street portraits, editorial and urban photography in New York","author":{"@type":"Person","name":"Shad Hussain","url":"https://www.shadhussain.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Photography by Shad Hussain","url":"https://www.shadhussain.com/photography/","about":"Self-portraits, street portraits, editorial and urban photography in New York","author":{"@type":"Person","@id":"https://www.shadhussain.com/#shad","name":"Shad Hussain","url":"https://www.shadhussain.com/"},"isPartOf":{"@id":"https://www.shadhussain.com/#site"}}</script>
 <style>
 :root{
   --white:#FFFFFF; --black:#0A0A0A; --red:#D21F3C; --grey-w:#6B6B6B; --grey-b:#9A9A9A; --line-w:#E6E6E6; --line-b:#262626;
@@ -199,7 +199,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 
 </main>
-<footer class="foot"><div class="foot-in"><span>&copy; 2026 Shad Hussain</span><span>Events, Communications and Creative Production. New York.</span></div></footer>
+<style>.foot-nav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid #262626}.foot-nav a{color:#FFFFFF;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.06em;display:inline-block;transition:transform .4s,color .2s;transform-origin:left center}.foot-nav a:hover,.foot-nav a:focus-visible{transform:scale(1.08);color:#D21F3C}</style>
+<footer class="foot"><div class="foot-in"><nav class="foot-nav" aria-label="Site"><a href="/">Home</a><a href="/communications/">Communications</a><a href="/creative/">Creative</a><a href="/photography/">Photography</a><a href="/story/">My story</a></nav><span>&copy; 2026 Shad Hussain</span><span>Events, Communications and Creative Production. New York.</span></div></footer>
 
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-screen view">

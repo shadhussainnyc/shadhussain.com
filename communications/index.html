@@ -115,17 +115,25 @@
 }
 @media (prefers-reduced-motion: reduce){.ig *{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}}
 
+/* gleam on every yellow accent */
+@keyframes iggleam{0%,60%,100%{filter:none;box-shadow:none}30%{filter:brightness(1.55) saturate(.55);box-shadow:0 0 14px 3px rgba(255,214,90,.9)}}
+.ig.go .ig-dotrows .dots i{animation:iggleam 2.6s calc(var(--d) * 90ms + 1.5s) ease-in-out infinite}
+.lgbar .bnp{overflow:hidden}
+.lgbar .bnp::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.95) 50%,transparent 75%);transform:translateX(-120%);pointer-events:none}
+.ig.go .lgbar .bnp::after{animation:igsheen 3.2s 1.6s ease-in-out infinite}
+.ig.go .ig-big span,.ig.go .ig-tiles b{background:linear-gradient(100deg,#FFC000 0 40%,#FFF4CC 50%,#FFC000 60% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:igtext 3.4s 1.4s ease-in-out infinite}
+@keyframes igtext{0%{background-position:100% 0}55%,100%{background-position:0 0}}
 #clips>.ig-names{margin:clamp(64px,8vw,120px) 0 clamp(64px,8vw,120px)}
 /* infographics: continuous motion once revealed */
 .ig-bars .tr i{overflow:hidden}
-.ig-bars .tr i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.82) 50%,transparent 75%);transform:translateX(-120%)}
+.ig-bars .tr i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.95) 50%,transparent 75%);transform:translateX(-120%)}
 .ig.go .ig-bars .tr i::after{animation:igsheen 2.8s calc(var(--k) * 120ms + 1.2s) ease-in-out infinite}
 @keyframes igsheen{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 .ig.go .ig-years .col i{animation:igbreathe 3s calc(var(--k) * 400ms + 1.4s) ease-in-out infinite;transform-origin:bottom}
 @keyframes igbreathe{50%{scale:1 .94}}
 .ig.go .ig-tiles .dots i{animation:igblink 2.2s ease-in-out infinite}
 .ig-tiles .dots i:nth-child(2){animation-delay:.2s!important}.ig-tiles .dots i:nth-child(3){animation-delay:.4s!important}.ig-tiles .dots i:nth-child(4){animation-delay:.6s!important}.ig-tiles .dots i:nth-child(5){animation-delay:.8s!important}.ig-tiles .dots i:nth-child(6){animation-delay:1s!important}
-@keyframes igblink{0%,100%{background:var(--white)}40%{background:var(--red);scale:1.3}}
+@keyframes igblink{0%,100%{background:var(--white)}40%{background:#FFE48A;scale:1.3;box-shadow:0 0 12px 3px rgba(255,214,90,.95)}}
 .ig.go .ig-tiles li{animation:igfloat 4s calc(var(--k) * 300ms + 1s) ease-in-out infinite}
 @keyframes igfloat{50%{translate:0 -6px}}
 .lgbar .bnp,.lgbar .enp{position:relative;background-image:repeating-linear-gradient(115deg,transparent 0 14px,rgba(10,10,10,.07) 14px 28px);background-size:200% 100%}
@@ -134,8 +142,7 @@
 .ig-dotrows li{cursor:pointer;border-radius:6px;padding:4px 6px;margin:-4px -6px;transition:background .2s}
 .ig-dotrows li:hover,.ig-dotrows li:focus-visible{background:#262626;outline:none}
 .ig-dotrows li:hover .dots i{background:var(--white)}
-.ig.go .waffle .g{animation:igshim 3s calc(var(--d) * 22ms + 1.6s) ease-in-out infinite}
-@keyframes igshim{0%,60%,100%{filter:none}30%{filter:brightness(1.35)}}
+.ig.go .waffle .g{animation:iggleam 3s calc(var(--d) * 22ms + 1.6s) ease-in-out infinite}
 .ig.go .waffle .b{animation:igpulse 3s calc((var(--d) - 62) * 40ms + 2s) ease-in-out infinite}
 @keyframes igpulse{0%,70%,100%{box-shadow:inset 0 0 0 2px var(--white)}35%{box-shadow:inset 0 0 0 2px var(--grey-b)}}
 @media (prefers-reduced-motion: reduce){.ig *,.ig *::after{animation:none!important}}

@@ -257,9 +257,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pillars-in{max-width:1280px;margin:0 auto}
 .pillars h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--black);margin:0 0 32px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.5vw,36px);list-style:none;margin:0;padding:0}
+@media (min-width:821px){.cards{grid-template-columns:repeat(3,minmax(0,340px));justify-content:space-between}.card{gap:20px}.card h3{font-size:clamp(30px,2.6vw,38px)}}
 .card{display:flex;flex-direction:column;gap:28px;min-width:0;color:var(--black);text-decoration:none}
 .cards>li{display:flex}.card{flex:1}.card .more{margin-top:auto}
-.ph{position:relative;aspect-ratio:3/4;max-width:100%;background:#F2F2F2;overflow:hidden;
+.ph{position:relative;aspect-ratio:4/5;max-width:100%;background:#F2F2F2;overflow:hidden;
   background-image:repeating-linear-gradient(135deg,transparent 0 16px,#E3E3E3 16px 17px);transition:transform .4s}
 .ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card:hover .ph,.card:focus-visible .ph{transform:scale(1.08);z-index:2}
@@ -331,7 +332,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .next{background:var(--white);padding-block:56px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);color:var(--grey-w);font-size:14px;text-align:center}
 .next b{display:block;font-family:var(--head);font-weight:400;font-size:28px;color:var(--black);letter-spacing:.02em;text-transform:uppercase}
 /* motion graphics for the three work cards */
-.ph{--mb:#0A0A0A;--mf:#FFFFFF;--md:#9A9A9A;--ma:#D21F3C;--mx:#2A2A2A;--mx2:#555;--mo1:#3a3a3a;--mo2:#161616;--mbeam:rgba(255,255,255,.22);--mflash:#FFFFFF}
+.ph{--mb:#FFFFFF;--mf:#0A0A0A;--md:#6B6B6B;--ma:#D21F3C;--mx:#E3E3E3;--mx2:#C4C4C4;--mo1:#dcdcdc;--mo2:#9a9a9a;--mbeam:rgba(0,0,0,.06);--mflash:#F2F2F2}
+.ph .mg{box-shadow:inset 0 0 0 1.5px #0A0A0A}
 .mg{position:absolute;inset:0;background:var(--mb);color:var(--mf);overflow:hidden;container-type:size;font-family:var(--body)}
 .mg *{box-sizing:border-box}
 .mg .m-tag{position:absolute;left:7cqw;top:6cqw;font-size:max(10px,3.2cqw);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--md);display:flex;align-items:center;gap:2.4cqw}

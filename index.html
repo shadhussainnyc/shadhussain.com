@@ -96,7 +96,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ai{--edge:max(var(--gutter-l),calc((100% - 1280px) / 2));background:var(--black);color:var(--white);padding-block:clamp(64px,9vw,120px)}
 .ai-in{max-width:none}
 .ai>.ai-in>h2,.ai-nav{padding-inline:var(--edge)}
-.ai>.ai-in>h2{font-family:var(--head);font-weight:400;font-size:clamp(48px,7vw,124px);line-height:1.05;text-wrap:balance;letter-spacing:.005em;text-transform:uppercase;margin:0 0 clamp(28px,3.5vw,48px)}
+/* heading band: equal space above and below the title, shorter than before */
+.ai{padding-top:0}
+.ai>.ai-in>h2{padding-block:clamp(40px,5vw,72px)}
+.ai>.ai-in>h2{font-family:var(--head);font-weight:400;font-size:clamp(48px,7vw,124px);line-height:1.05;text-wrap:balance;letter-spacing:.005em;text-transform:uppercase;margin:0}
 .ai>.ai-in>h2 em{font-style:normal;color:var(--red)}
 .stage{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:900px;overflow:hidden;background:#121212}
 .scene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,64px) max(var(--edge),88px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
@@ -178,7 +181,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stage-bar i.run{animation:prog var(--dur,6000ms) linear forwards}
 .ai.paused .stage-bar i.run{animation-play-state:paused}
 .arw{all:unset;position:absolute;top:50%;z-index:3;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--white);background:rgba(24,24,24,.55);border:1px solid #3a3a3a;transition:background .2s,border-color .2s,transform .3s}
-.arw:hover,.arw:focus-visible{background:var(--red);border-color:var(--red);transform:scale(1.08)}
+.arw:hover,.arw:focus-visible{background:var(--red);border-color:var(--red);color:#0A0A0A;transform:scale(1.08)}
 .arw:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 .arw svg{width:18px;height:18px}
 .arw-prev{left:clamp(8px,1.5vw,24px)}.arw-next{right:clamp(8px,1.5vw,24px)}

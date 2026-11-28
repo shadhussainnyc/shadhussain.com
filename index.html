@@ -305,6 +305,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .story a{color:var(--black);text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.04em;border-bottom:1.5px solid var(--black);padding-bottom:3px}
 .story a:hover,.story a:focus-visible{border-color:var(--red)}
 .story-links{display:flex;flex-wrap:wrap;gap:16px 40px}
+.story-top{display:grid;grid-template-columns:1fr;gap:40px;width:100%;align-items:center}
+.story-txt{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.story a.story-pic{display:block;border:0;padding:0;transform:none}
+.story-pic figure{margin:0;position:relative;overflow:hidden;aspect-ratio:4/5;background:#e9e9e9}
+.story-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.story a.story-pic:hover img,.story a.story-pic:focus-visible img{transform:scale(1.04)}
+.story-pic figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media (min-width:820px){.story-top{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(48px,6vw,110px)}.story-pic{max-width:520px;justify-self:end;width:100%}}
+@media (prefers-reduced-motion: reduce){.story-pic img{transition:none}}
 .story p em{font-style:normal;color:var(--red)}
 .story p{text-transform:uppercase;letter-spacing:.01em;max-width:28ch}
 .facts{width:100%;margin-top:clamp(40px,6vw,80px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line-w)}
@@ -507,9 +516,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <section class="story" id="story" aria-labelledby="storyh">
     <div class="story-in">
+      <div class="story-top">
+      <div class="story-txt">
       <h2 id="storyh">My story</h2>
       <p>A personal essay about where I come from, what I have learned and <em>where I am headed.</em></p>
       <div class="story-links"><a href="/story/">Read my story in my own words</a><a href="#press" title="Press page coming soon">Read what the press says about me</a></div>
+      </div>
+      <a class="story-pic" href="/story/" aria-label="Read my story in my own words"><figure><img src="/story-portrait-1100.jpg" srcset="/story-portrait-700.jpg 700w, /story-portrait-1100.jpg 1100w, /story-portrait-1500.jpg 1500w" sizes="(min-width: 820px) 34vw, 88vw" width="1100" height="1373" loading="lazy" decoding="async" alt="Self-portrait of Shad Hussain, hands pressed together covering one eye, wearing rings, gold chains and a watch"><figcaption>Self-portrait</figcaption></figure></a>
+      </div>
     <div class="facts" id="facts">
       <h2>Quick facts</h2>
       <div class="qa">

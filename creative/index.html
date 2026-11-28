@@ -81,8 +81,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .alt-link b i{display:inline-block;animation:altnudge 1.6s ease-in-out infinite}
 @keyframes altrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes altnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.alt-link{animation:altthrob 1.6s ease-in-out infinite}
+@keyframes altthrob{0%,100%{scale:1}50%{scale:1.018}}
 @media (max-width:700px){.alt-link::after{background:linear-gradient(180deg,rgba(10,10,10,.95),rgba(10,10,10,.82))}}
-@media (prefers-reduced-motion:reduce){.alt-strip .tr,.alt-link b i{animation:none}}
+@media (prefers-reduced-motion:reduce){.alt-strip .tr,.alt-link b i,.alt-link{animation:none}}
 
 .jump{display:flex;gap:28px;flex-wrap:wrap;margin-top:clamp(28px,3vw,40px)}
 .jump a{font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--black);padding-bottom:2px;display:inline-block;transition:transform .4s,border-color .2s;transform-origin:left center}

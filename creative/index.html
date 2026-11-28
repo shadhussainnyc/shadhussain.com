@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Creative: Made by Hand | Shad Hussain</title>
+<meta name="description" content="Design work by Shad Hussain for Springdale International School and KSRM Steel: campaigns, social systems, print ads and a wall calendar, each taken from concept to finished piece by hand in Photoshop and Illustrator.">
+<link rel="canonical" href="https://www.shadhussain.com/creative/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Creative: Made by Hand | Shad Hussain">
+<meta property="og:description" content="Design work by Shad Hussain for Springdale International School and KSRM Steel: campaigns, social systems, print ads and a wall calendar, each taken from concept to finished piece by hand in Photoshop and Illustrator.">
+<meta property="og:url" content="https://www.shadhussain.com/creative/">
+<meta property="og:image" content="https://www.shadhussain.com/hero-v3-2500.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Made by Hand: creative work by Shad Hussain","url":"https://www.shadhussain.com/creative/","about":"Graphic design and art direction for Springdale International School and KSRM Steel","author":{"@type":"Person","name":"Shad Hussain","url":"https://www.shadhussain.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* Creative showcase: same system as the homepage (Anton + Poppins, white/black blocks, Senate Red used sparingly). */
+:root{
+  --white:#FFFFFF; --black:#0A0A0A; --red:#D21F3C; --grey-w:#6B6B6B; --grey-b:#9A9A9A; --line-w:#E6E6E6; --line-b:#262626;
+  --head:"Anton","Oswald",Impact,"Arial Narrow",sans-serif;
+  --body:"Poppins","Segoe UI",Helvetica,Arial,sans-serif;
+  --gl:max(clamp(16px,3vw,56px),env(safe-area-inset-left,0px));
+  --gr:max(clamp(16px,3vw,56px),env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--black);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.in{max-width:1280px;margin:0 auto}
+.band{padding-left:var(--gl);padding-right:var(--gr)}
+.dark{background:var(--black);color:var(--white)}
+.eyebrow{font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+
+/* bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--white)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--white);border-bottom:1px solid var(--line-w)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.name{font-family:var(--head);font-size:24px;letter-spacing:.06em;text-decoration:none}
+.back{font-size:14px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--black);padding-bottom:2px;display:inline-block;transition:transform .4s,border-color .2s;transform-origin:right center}
+.back:hover{transform:scale(1.08);border-color:var(--red)}
+
+/* masthead */
+.mast{padding-block:clamp(48px,8vw,120px) clamp(48px,7vw,100px)}
+.kick{display:flex;align-items:center;gap:12px;color:var(--red)}
+.kick::after{content:"";height:1px;background:currentColor;flex:0 0 48px}
+.mast h1{font-family:var(--head);font-weight:400;text-transform:uppercase;margin:10px 0 0;line-height:.95;font-size:clamp(72px,15vw,220px)}
+.mast h1 em{font-style:normal;color:var(--red)}
+.mast .lede{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(28px,3.5vw,48px);border-top:1px solid var(--black);padding-top:clamp(24px,3vw,36px)}
+.mast .lede p{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.6;max-width:52ch}
+.mast .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px clamp(24px,3vw,48px);align-content:start}
+.mast .facts div{display:flex;flex-direction:column}
+.mast .facts b{font-family:var(--head);font-weight:400;font-size:clamp(40px,4.4vw,64px);line-height:1}
+.mast .facts span{font-size:13px;color:var(--grey-w);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none;grid-column:1/-1}
+.chips li{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:6px 12px;border-radius:999px}
+.alt-link{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:clamp(32px,4vw,56px);padding:clamp(20px,2.4vw,28px) clamp(20px,2.6vw,32px);background:var(--black);color:var(--white);text-decoration:none;transition:transform .25s ease}
+.alt-link:hover,.alt-link:focus-visible{transform:scale(1.02)}
+.alt-link small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:6px}
+.alt-link span{font-size:clamp(16px,1.4vw,19px);line-height:1.5;max-width:56ch}
+.alt-link b{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1.1;white-space:nowrap}
+.alt-link b i{font-style:normal;color:var(--red)}
+.jump{display:flex;gap:28px;flex-wrap:wrap;margin-top:clamp(28px,3vw,40px)}
+.jump a{font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--black);padding-bottom:2px;display:inline-block;transition:transform .4s,border-color .2s;transform-origin:left center}
+.jump a:hover{transform:scale(1.08);border-color:var(--red)}
+@media (max-width:820px){.mast .lede{grid-template-columns:1fr}}
+
+/* sections */
+.sec{padding-block:clamp(64px,9vw,128px)}
+.chap{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:clamp(40px,6vw,80px);border-bottom:1px solid var(--line-w)}
+.dark .chap{border-color:var(--line-b)}
+.chap h2{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.4vw,48px);line-height:1.05;margin:0}
+.chap p{margin:0;font-size:14px;color:var(--grey-w);max-width:56ch}
+.dark .chap p{color:var(--grey-b)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(32px,4.5vw,64px)}
+.head .t .num{font-family:var(--head);font-size:20px;color:var(--red);letter-spacing:.04em}
+.head h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(44px,6.2vw,96px);line-height:1.02;margin:6px 0 0;text-wrap:balance}
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-content:end}
+.brief div{border-top:2px solid currentColor;padding-top:14px}
+.brief h4{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.brief p{margin:0;font-size:16px;line-height:1.65;color:#333}
+.dark .brief p{color:#cfcfcf}
+@media (max-width:900px){.head{grid-template-columns:1fr}.brief{grid-template-columns:1fr}}
+
+/* figures */
+.fig{margin:0;position:relative}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;position:relative}
+.zoom img{width:100%;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.zoom:hover img{transform:scale(1.04)}
+.fig figcaption{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-top:10px;color:var(--grey-w)}
+.dark .fig figcaption{color:var(--grey-b)}
+.fig figcaption b{font-weight:600;color:var(--black)}
+.dark .fig figcaption b{color:var(--white)}
+.pad{background:#F2F2F2;padding:clamp(12px,2vw,28px)}
+.dark .pad{background:#161616}
+.grid{display:grid;gap:clamp(16px,2.2vw,32px)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feature{margin-bottom:clamp(16px,2.2vw,32px)}
+.g3.align-end{align-items:end}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g3>:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:560px){.g2,.g3{grid-template-columns:1fr}.g3>:last-child:nth-child(odd){grid-column:auto}}
+
+/* calendar flip */
+.flip{position:relative}
+.flip .stage{position:relative;aspect-ratio:2322/1704;overflow:hidden;background:#555}
+.flip .page{position:absolute;inset:0;opacity:0;transform:translateX(3%);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.flip .page.on{opacity:1;transform:none;pointer-events:auto}
+.flip .page.out{transform:translateX(-3%)}
+.flip .page img{width:100%;height:100%;object-fit:contain}
+.flip .page .zoom{height:100%}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
+.ctrl .lab{font-family:var(--head);text-transform:uppercase;font-size:clamp(24px,2.6vw,36px);line-height:1}
+.ctrl .lab small{display:block;font-family:var(--body);font-size:12px;letter-spacing:.14em;color:var(--grey-w);margin-top:6px}
+.btns{display:flex;align-items:center;gap:14px}
+.rb{width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.rb:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+.rb svg{width:18px;height:18px}
+.dots{display:flex;gap:8px}
+.dots button{width:28px;height:4px;border:0;padding:0;background:#cfcfcf;cursor:pointer;transition:background .2s}
+.dots button.on{background:var(--red)}
+
+/* toggle */
+.seg{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;padding:3px;margin-bottom:16px}
+.seg button{border:0;background:transparent;color:inherit;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--white);color:var(--black)}
+.swap{position:relative}
+.swap .alt{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.swap.red .alt{opacity:1;pointer-events:auto}
+.swap .alt .zoom{height:100%}
+
+/* before / after */
+.ba-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(56px,7vw,96px)}
+.ba-wrap h4{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(32px,3.6vw,52px);line-height:1.05;margin:0 0 14px}
+.ba-wrap p{margin:0;color:#cfcfcf;max-width:42ch}
+.ba{position:relative;aspect-ratio:1;overflow:hidden;user-select:none;touch-action:pan-y;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x))}
+.ba .hand{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--white);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--red);display:grid;place-items:center;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.ba .knob svg{width:26px;height:26px;color:var(--white)}
+.ba .tag{position:absolute;top:14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,10,10,.75);color:var(--white);padding:6px 10px}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+@media (max-width:900px){.ba-wrap{grid-template-columns:1fr}}
+
+/* frame mosaic */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.mosaic .big{grid-column:span 2;grid-row:span 2}
+@media (max-width:700px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* contact (identical to homepage) */
+.contact{background:var(--white);color:var(--black);padding-block:clamp(80px,11vw,160px);padding-left:var(--gl);padding-right:var(--gr)}
+.contact-in{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,3vw,40px)}
+.contact h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.contact .big{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(52px,8vw,140px);text-wrap:balance}
+.contact .big em{font-style:normal;color:var(--red)}
+.contact .mail{display:inline-block;color:var(--black);text-decoration:none;font-weight:500;font-size:clamp(20px,2.6vw,36px);border-bottom:2px solid var(--black);padding-bottom:4px;transform-origin:left center;transition:transform .4s,border-color .2s}
+.contact .mail:hover,.contact .mail:focus-visible{transform:scale(1.08);border-color:var(--red)}
+.contact .meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;font-size:15px;color:var(--grey-w)}
+.contact .meta a{display:inline-block;color:var(--black);text-decoration:none;font-weight:600;letter-spacing:.04em;border-bottom:1.5px solid var(--black);padding-bottom:3px;transform-origin:left center;transition:transform .4s,border-color .2s}
+.contact .meta a:hover,.contact .meta a:focus-visible{transform:scale(1.08);border-color:var(--red)}
+.foot{background:var(--black);color:var(--grey-b);font-size:13px;padding-block:28px;padding-left:var(--gl);padding-right:var(--gr)}
+.foot-in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media (max-width:640px){.contact .meta span{flex-basis:100%}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px clamp(12px,5vw,80px) 24px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 160px);object-fit:contain}
+.lb .cap{color:var(--white);margin-top:16px;text-align:center;font-size:14px;max-width:70ch}
+.lb .cap b{display:block;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:24px;letter-spacing:.02em}
+.lb .cap span{color:var(--grey-b)}
+.lb .x{position:absolute;top:14px;right:14px;color:var(--white)}
+.lb .pv,.lb .nx{position:absolute;top:50%;margin-top:-24px;color:var(--white)}
+.lb .pv{left:clamp(8px,2vw,24px)}.lb .nx{right:clamp(8px,2vw,24px)}
+@media (max-width:700px){.lb .pv,.lb .nx{top:auto;bottom:16px;margin:0}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.1,1)}
+.js .rv.in-view{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .zoom img,.flip .page,.swap .alt,.back,.jump a,.contact .mail,.contact .meta a{transition:none}
+  .zoom:hover img{transform:none}
+}
+</style>
+
+</head>
+<body>
+<header class="bar band"><div class="in">
+  <a class="name" href="https://www.shadhussain.com/">SHAD HUSSAIN</a>
+  <a class="back" href="https://www.shadhussain.com/#work">Back to my work</a>
+</div></header>
+
+<main>
+<section class="mast band" aria-labelledby="t"><div class="in">
+  <p class="eyebrow kick">Creative</p>
+  <h1 id="t">Made by <em>hand</em></h1>
+  <div class="lede">
+    <p>Concept, design and execution for two brands: Springdale International School and KSRM Steel. Every piece on this page started as my idea and was built by me, by hand, in Photoshop and Illustrator.</p>
+    <div class="facts">
+      <div><b>2</b><span>brands</span></div>
+      <div><b>7</b><span>campaigns and systems</span></div>
+      <div><b>29</b><span>pieces shown</span></div>
+      <ul class="chips"><li>Concept</li><li>Art direction</li><li>Layout</li><li>Photoshop</li><li>Illustrator</li></ul>
+    </div>
+  </div>
+  <nav class="jump" aria-label="Jump to a brand"><a href="#springdale">Springdale International School</a><a href="#ksrm">KSRM Steel</a></nav>
+  <a class="alt-link" href="/photography/"><div><small>Looking for my photography and art?</small><span>This page is my brand and design work. My own photography and art have a page of their own.</span></div><b>See it here <i>&rarr;</i></b></a>
+</div></section>
+
+<!-- 01 -->
+<section class="sec dark band" id="springdale" aria-labelledby="s5"><div class="in">
+  <div class="chap"><h2>Springdale International School</h2><p>An IB World School in Dhaka. Campaign, social and brand work, from concept to final artwork.</p></div>
+  <div class="head rv">
+    <div class="t"><span class="num">01</span><h3 id="s5">After-School Programs campaign</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Fill enrolment for basketball, swimming, archery and table tennis.</p></div>
+      <div><h4>My approach</h4><p>One template every program shares: the same frame, type, badge placement and call to action, so the series reads as one campaign. The real action photo stays the hero.</p></div>
+    </div>
+  </div>
+  <div class="grid g4">
+    <figure class="fig rv"><button class="zoom" data-src="img/asp-basketball.jpg" data-t="ASP Basketball Program" data-d="Enrolment post"><img src="img/asp-basketball-s.jpg" alt="Springdale ASP basketball program poster" width="900" height="900" loading="lazy"></button><figcaption><b>Basketball</b></figcaption></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/asp-swimming.jpg" data-t="ASP Swimming Program" data-d="Enrolment post"><img src="img/asp-swimming-s.jpg" alt="Springdale ASP swimming program poster" width="900" height="900" loading="lazy"></button><figcaption><b>Swimming</b></figcaption></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/asp-archery.jpg" data-t="ASP Archery Program" data-d="Enrolment post"><img src="img/asp-archery-s.jpg" alt="Springdale ASP archery program poster" width="900" height="900" loading="lazy"></button><figcaption><b>Archery</b></figcaption></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/asp-tabletennis.jpg" data-t="ASP Table Tennis Program" data-d="Enrolment post"><img src="img/asp-tabletennis-s.jpg" alt="Springdale ASP table tennis program poster" width="900" height="900" loading="lazy"></button><figcaption><b>Table tennis</b></figcaption></figure>
+  </div>
+  <div class="ba-wrap rv">
+    <div>
+      <p class="eyebrow" style="color:var(--red);margin-bottom:12px">Drag to compare</p>
+      <h4>From photo to poster</h4>
+      <p>The same frame, before and after. Drag the red handle to see how the action shot becomes a campaign piece without losing what made the photo work.</p>
+    </div>
+    <div class="ba" id="ba">
+      <img src="img/basketball-photo-s.jpg" alt="Before: the basketball game photo in the school frame" width="900" height="900">
+      <img class="after" src="img/asp-basketball-s.jpg" alt="After: the finished ASP basketball poster" width="900" height="900">
+      <span class="hand"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+      <span class="tag l">Photo</span><span class="tag r">Poster</span>
+      <input type="range" min="0" max="100" value="50" id="baR" aria-label="Compare the photo and the finished poster">
+    </div>
+  </div>
+</div></section>
+
+<!-- 02 -->
+<section class="sec band" aria-labelledby="s6"><div class="in">
+  <div class="head rv">
+    <div class="t"><span class="num">02</span><h3 id="s6">Social frame system</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Give the school's everyday posts a look people recognize at a glance.</p></div>
+      <div><h4>My approach</h4><p>A playful honey-drip frame drawn from the bee logo, used across events from UN Day to the school musical.</p></div>
+    </div>
+  </div>
+  <div class="mosaic">
+    <figure class="fig big rv"><button class="zoom" data-src="img/frame-alice.jpg" data-t="Alice in Wonderland, the Musical" data-d="School production announcement"><img src="img/frame-alice.jpg" alt="Springdale post announcing the school production of Alice in Wonderland, the Musical" width="1800" height="1800" loading="lazy"></button></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/frame-unday.jpg" data-t="UN Day" data-d="Event post"><img src="img/frame-unday-s.jpg" alt="Springdale UN Day post with a student at a laptop" width="900" height="900" loading="lazy"></button></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/frame-fencing.jpg" data-t="Fencing demonstration" data-d="Event post"><img src="img/frame-fencing-s.jpg" alt="Springdale post of two fencers mid-bout in front of a crowd" width="900" height="900" loading="lazy"></button></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/frame-archery.jpg" data-t="Archery" data-d="Event post"><img src="img/frame-archery-s.jpg" alt="Springdale post of a student drawing a bow" width="900" height="900" loading="lazy"></button></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/frame-medals.jpg" data-t="Sports day medals" data-d="Event post"><img src="img/frame-medals-s.jpg" alt="Springdale post of branded gold and silver medals" width="900" height="900" loading="lazy"></button></figure>
+  </div>
+</div></section>
+
+<!-- 03 -->
+<section class="sec dark band" aria-labelledby="s7"><div class="in">
+  <div class="head rv">
+    <div class="t"><span class="num">03</span><h3 id="s7">Brand in the hand</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Carry the identity onto physical items.</p></div>
+      <div><h4>My approach</h4><p>Applied the logo to mugs and pens, then shot them on campus.</p></div>
+    </div>
+  </div>
+  <div class="grid g3">
+    <figure class="fig rv"><button class="zoom" data-src="img/mug.jpg" data-t="Springdale mug" data-d="Merchandise, shot on campus"><img src="img/mug-s.jpg" alt="White Springdale mug on artificial grass" width="900" height="900" loading="lazy"></button></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/mug-pen.jpg" data-t="Mug and pen" data-d="Merchandise, shot on campus"><img src="img/mug-pen-s.jpg" alt="Springdale pen leaning on the Springdale mug" width="900" height="900" loading="lazy"></button></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/pen.jpg" data-t="Springdale pen" data-d="Merchandise, shot on campus"><img src="img/pen-s.jpg" alt="Black Springdale pen with gold trim on grass" width="900" height="900" loading="lazy"></button></figure>
+  </div>
+</div></section>
+
+<!-- 04 -->
+<section class="sec band" id="ksrm" aria-labelledby="s1"><div class="in">
+  <div class="chap"><h2>KSRM Steel</h2><p>One of Bangladesh's leading steel makers. Print, calendar and social work, from concept to final artwork.</p></div>
+  <div class="head rv">
+    <div class="t"><span class="num">04</span><h3 id="s1">Building the nation</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Put KSRM at the center of Bangladesh's biggest infrastructure projects and turn each project milestone into a brand moment.</p></div>
+      <div><h4>My approach</h4><p>One print system for every project. Each ad pairs the structure with KSRM's rebar, a single bold line of copy, and the "from the roots to the peak" tagline. For the Padma Bridge I used a hand-drawn pencil sketch to feel crafted rather than corporate.</p></div>
+    </div>
+  </div>
+  <figure class="fig feature rv"><div class="pad"><button class="zoom" data-src="img/padma-sketch.jpg" data-t="Future Bangladesh on the firmest foundation" data-d="Padma Bridge print ad, half page"><img src="img/padma-sketch.jpg" alt="KSRM half-page print ad: a colored-pencil sketch of the Padma Bridge with the line Future Bangladesh on the firmest foundation" width="1800" height="1434" loading="lazy"></button></div><figcaption><b>Padma Bridge</b><span>Press, half page</span></figcaption></figure>
+  <div class="grid g3 align-end">
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/kanchpur.jpg" data-t="Brave the wave on a firm foundation" data-d="Kanchpur-Meghna-Gumti 2nd Bridge print ad"><img src="img/kanchpur-s.jpg" alt="KSRM print ad with a pencil sketch of the Kanchpur-Meghna-Gumti 2nd Bridge" width="900" height="674" loading="lazy"></button></div><figcaption><b>Kanchpur-Meghna-Gumti Bridge</b><span>Press</span></figcaption></figure>
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/lalkhan.jpg" data-t="Lalkhan Bazar to Shah Amanat Airport Expressway" data-d="Bengali print ad, 5 column by 6 inch"><img src="img/lalkhan-s.jpg" alt="KSRM Bengali print ad showing the Chattogram elevated expressway to the airport" width="900" height="693" loading="lazy"></button></div><figcaption><b>Chattogram Airport Expressway</b><span>Press, 5 col x 6 in</span></figcaption></figure>
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/moghbazar.jpg" data-t="Moghbazar-Mouchak Flyover" data-d="Bengali print ad, 8 column by 5 inch"><img src="img/moghbazar-s.jpg" alt="KSRM Bengali print ad showing the Moghbazar-Mouchak flyover from below" width="900" height="367" loading="lazy"></button></div><figcaption><b>Moghbazar-Mouchak Flyover</b><span>Press, 8 col x 5 in</span></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 05 -->
+<section class="sec dark band" aria-labelledby="s2"><div class="in">
+  <div class="head rv">
+    <div class="t"><span class="num">05</span><h3 id="s2">The 2019 calendar</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>A wall calendar engineers and dealers keep on the wall all year.</p></div>
+      <div><h4>My approach</h4><p>Each month features a landmark of steel engineering from around the world, from Shanghai Tower to the Karnaphuli Tunnel. A short story explains the engineering, and a rebar strip runs along the foot of every page.</p></div>
+    </div>
+  </div>
+  <div class="flip rv" id="flip" aria-roledescription="carousel" aria-label="KSRM 2019 calendar spreads">
+    <div class="stage" id="stage"></div>
+    <div class="ctrl">
+      <div class="lab" aria-live="polite"><span id="flipLab">January and February</span><small id="flipNum">Spread 1 of 5</small></div>
+      <div class="btns">
+        <div class="dots" id="dots"></div>
+        <button class="rb" id="prev" aria-label="Previous spread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rb" id="next" aria-label="Next spread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 06 -->
+<section class="sec band" aria-labelledby="s3"><div class="in">
+  <div class="head rv">
+    <div class="t"><span class="num">06</span><h3 id="s3">Advertorials and magazine</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Reach engineers and home builders with substance, not slogans.</p></div>
+      <div><h4>My approach</h4><p>Expert-led advertorials, such as earthquake safety advice from a BUET professor, built in two colorways for different papers. Magazine pages speak straight to engineers.</p></div>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="seg" role="group" aria-label="Choose a colorway"><button type="button" id="cwG" aria-pressed="true">Grey</button><button type="button" id="cwR" aria-pressed="false">Red</button></div>
+    <figure class="fig feature"><div class="swap" id="swap">
+      <button class="zoom" data-src="img/quake-grey.jpg" data-t="Your home needs to survive earthquakes" data-d="Advertorial, grey colorway, 5 inch by 8 column"><img src="img/quake-grey.jpg" alt="KSRM advertorial on earthquake-safe homes with a retired BUET professor, grey colorway" width="1800" height="758" loading="lazy"></button>
+      <div class="alt"><button class="zoom" data-src="img/quake-red.jpg" data-t="Your home needs to survive earthquakes" data-d="Advertorial, red colorway, 5 inch by 8 column"><img src="img/quake-red.jpg" alt="The same advertorial in KSRM red" width="1800" height="758" loading="lazy"></button></div>
+    </div><figcaption><b>Earthquake safety advertorial</b><span>Press, 5 in x 8 col, two colorways</span></figcaption></figure>
+  </div>
+  <div class="grid g2">
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/bare-inner.jpg" data-t="The bare inner, you know the most" data-d="Magazine ad for engineers, 5.2 by 8 inch"><img src="img/bare-inner-s.jpg" alt="KSRM magazine ad with an architectural model over blueprints, headed The bare inner" width="593" height="900" loading="lazy"></button></div><figcaption><b>The bare inner</b><span>Magazine, 5.2 x 8 in</span></figcaption></figure>
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/tailored.jpg" data-t="Tailored toughness" data-d="Magazine ad for 50 mm customizable steel"><img src="img/tailored-s.jpg" alt="KSRM magazine ad with a glowing 50 mm rebar inside rings of light, headed Tailored toughness" width="695" height="900" loading="lazy"></button></div><figcaption><b>Tailored toughness</b><span>Magazine</span></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 07 -->
+<section class="sec dark band" aria-labelledby="s4"><div class="in">
+  <div class="head rv">
+    <div class="t"><span class="num">07</span><h3 id="s4">Moments</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Keep the brand part of national conversations on social media.</p></div>
+      <div><h4>My approach</h4><p>Fast, single-idea posts. For the U19 World Cup win, a cricket bat filled with the team's celebration.</p></div>
+    </div>
+  </div>
+  <div class="grid g3 align-end">
+    <figure class="fig rv"><button class="zoom" data-src="img/cricket.jpg" data-t="World champions" data-d="Social post for Bangladesh's U19 Cricket World Cup win"><img src="img/cricket-s.jpg" alt="KSRM social post: a cricket bat filled with the celebrating Bangladesh U19 team" width="900" height="900" loading="lazy"></button><figcaption><b>U19 World Cup win</b><span>Social</span></figcaption></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/dec14.jpg" data-t="Martyred Intellectuals Day" data-d="Social post, 14 December"><img src="img/dec14-s.jpg" alt="KSRM social post: a bullet-scarred concrete wall with exposed rebar still standing" width="900" height="900" loading="lazy"></button><figcaption><b>Martyred Intellectuals Day</b><span>Social</span></figcaption></figure>
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/thirty.jpg" data-t="30 years of unyielding strength" data-d="Anniversary print ad"><img src="img/thirty-s.jpg" alt="KSRM anniversary ad: towers built from giant rebar rising into the clouds" width="818" height="634" loading="lazy"></button></div><figcaption><b>30 years</b><span>Press</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="contact" id="contact" aria-labelledby="contacth">
+  <div class="contact-in">
+    <h2 id="contacth">Contact</h2>
+    <p class="big">Hiring? <em>Let's talk.</em></p>
+    <a class="mail" href="mailto:shadhussainnyc@gmail.com">shadhussainnyc@gmail.com</a>
+    <div class="meta">
+      <span>Based in New York</span>
+      <a href="https://www.linkedin.com/in/hussainshad013/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/shadhussainnyc/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@ShadHussainNYC" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="foot-in"><span>&copy; 2026 Shad Hussain</span><span>Events, Communications and Creative Production. New York.</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-screen view">
+  <button class="rb x" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="rb pv" id="lbP" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="lbI" alt="">
+  <div class="cap"><b id="lbT"></b><span id="lbD"></span></div>
+  <button class="rb nx" id="lbN" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  // calendar
+  var S=[['January and February','cal-1'],['March and April','cal-2'],['May and June','cal-3'],['July and August','cal-4'],['November and December','cal-5']];
+  var stage=document.getElementById('stage'),dots=document.getElementById('dots'),cur=0;
+  S.forEach(function(s,i){
+    var d=document.createElement('div');d.className='page'+(i?'':' on');d.setAttribute('role','group');d.setAttribute('aria-label',s[0]+' 2019');
+    d.innerHTML='<button class="zoom" data-src="img/'+s[1]+'.jpg" data-t="KSRM 2019 calendar" data-d="'+s[0]+' spread"><img src="img/'+s[1]+'-s.jpg" alt="KSRM 2019 calendar, '+s[0]+' spread" width="900" height="660"'+(i?' loading="lazy"':'')+'></button>';
+    stage.appendChild(d);
+    var b=document.createElement('button');b.setAttribute('aria-label','Show '+s[0]);if(!i)b.className='on';b.onclick=function(){go(i)};dots.appendChild(b);
+  });
+  var pages=stage.children,db=dots.children;
+  function go(n){
+    n=(n+S.length)%S.length;if(n===cur)return;
+    pages[cur].classList.remove('on');pages[cur].classList.add('out');
+    var o=pages[cur];setTimeout(function(){o.classList.remove('out')},600);
+    pages[n].classList.add('on');db[cur].className='';db[n].className='on';cur=n;
+    document.getElementById('flipLab').textContent=S[n][0];
+    document.getElementById('flipNum').textContent='Spread '+(n+1)+' of '+S.length;
+  }
+  document.getElementById('prev').onclick=function(){go(cur-1)};
+  document.getElementById('next').onclick=function(){go(cur+1)};
+  var sx=null;stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));sx=null});
+
+  // colorway toggle
+  var sw=document.getElementById('swap'),g=document.getElementById('cwG'),r=document.getElementById('cwR');
+  function cw(red){sw.classList.toggle('red',red);g.setAttribute('aria-pressed',!red);r.setAttribute('aria-pressed',red)}
+  g.onclick=function(){cw(false)};r.onclick=function(){cw(true)};
+
+  // before/after
+  var ba=document.getElementById('ba'),rr=document.getElementById('baR');
+  function setX(){ba.style.setProperty('--x',(100-rr.value)+'%')}
+  rr.addEventListener('input',setX);setX();
+
+  // lightbox
+  var lb=document.getElementById('lb'),li=document.getElementById('lbI'),lt=document.getElementById('lbT'),ld=document.getElementById('lbD'),list=[],idx=0,last=null;
+  function all(){return Array.prototype.filter.call(document.querySelectorAll('.zoom'),function(z){return z.offsetParent!==null||z.closest('.page')})}
+  function show(i){idx=(i+list.length)%list.length;var z=list[idx];li.src=z.dataset.src;li.alt=z.querySelector('img').alt;lt.textContent=z.dataset.t;ld.textContent=z.dataset.d}
+  document.addEventListener('click',function(e){var z=e.target.closest('.zoom');if(!z)return;list=all();last=z;show(list.indexOf(z));lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbX').focus()});
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+  document.getElementById('lbX').onclick=close;
+  document.getElementById('lbP').onclick=function(){show(idx-1)};
+  document.getElementById('lbN').onclick=function(){show(idx+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){
+    if(lb.classList.contains('open')){if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);return}
+  });
+
+  // reveal
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in-view');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)})}
+  else els.forEach(function(el){el.classList.add('in-view')});
+})();
+</script>
+</body>
+</html>

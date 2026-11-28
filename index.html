@@ -361,6 +361,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ph{position:relative;aspect-ratio:4/5;max-width:100%;background:#222222;overflow:hidden;
   background-image:repeating-linear-gradient(135deg,transparent 0 16px,#E3E3E3 16px 17px);transition:transform .4s}
 .ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);transform:translateX(-130%);animation:cardgleam 5s ease-in-out infinite}
+.cards li:nth-child(2) .ph::after{animation-delay:.5s}.cards li:nth-child(3) .ph::after{animation-delay:1s}
+@keyframes cardgleam{0%{transform:translateX(-130%)}45%,100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion: reduce){.ph::after{animation:none;display:none}}
 .card:hover .ph,.card:focus-visible .ph{transform:scale(1.08);z-index:2}
 .card h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(36px,3.6vw,52px);line-height:1.1;margin:0;text-wrap:balance}
 .card p{margin:0;color:var(--grey-w);max-width:34ch}
@@ -576,9 +580,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <h2 id="whatido">My best work</h2>
       <ul class="cards">
         <li><a class="card" href="#events" title="Events showcase page coming soon">
-          <div class="ph"><div class="mg mg-ev" role="img" aria-label="Animation: a stage lights up and the seats of a venue fill, counting up to 700 plus guests">
-            <span class="m-tag"><i></i>Events</span><span class="beam"></span><span class="m-stage"></span><span class="seats empty"></span><span class="seats full"></span>
-            <span class="m-big"><span class="count">700+</span><span class="sub">Guests at my largest event</span></span></div></div>
+          <div class="ph"><img src="/card-events-1000.webp" srcset="/card-events-600.webp 600w, /card-events-1000.webp 1000w" sizes="(min-width: 820px) 30vw, 88vw" width="1000" height="1250" loading="lazy" decoding="async" alt="An event production desk in front of a lit stage with a panel discussion: a tablet showing an event run-of-show, a seating floor plan, a camera, a headset, a banquet photo and an Event Production pass"></div>
           <h3>Events</h3>
           <p>Twenty-plus events a year at Springdale International School, the largest for 700+ guests.</p>
           <span class="more">View events</span>

@@ -14,9 +14,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0A0A">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Made by Hand: creative work by Shad Hussain","url":"https://www.shadhussain.com/creative/","about":"Graphic design and art direction for Springdale International School and KSRM Steel","author":{"@type":"Person","name":"Shad Hussain","url":"https://www.shadhussain.com/"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap">
+<link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/anton-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}
+</style>
 <style>
 /* Creative showcase: same system as the homepage (Anton + Poppins, white/black blocks, Senate Red used sparingly). */
 :root{
@@ -260,7 +265,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
   </div>
   <div class="mosaic">
-    <figure class="fig big rv"><button class="zoom" data-src="img/frame-alice.jpg" data-t="Alice in Wonderland, the Musical" data-d="School production announcement"><img src="img/frame-alice.jpg" alt="Springdale post announcing the school production of Alice in Wonderland, the Musical" width="1800" height="1800" loading="lazy"></button></figure>
+    <figure class="fig big rv"><button class="zoom" data-src="img/frame-alice.jpg" data-t="Alice in Wonderland, the Musical" data-d="School production announcement"><img src="img/frame-alice-s.jpg" srcset="img/frame-alice-s.jpg 900w, img/frame-alice.jpg 1800w" sizes="(max-width:700px) 100vw, 66vw" loading="lazy" alt="Springdale post announcing the school production of Alice in Wonderland, the Musical" width="1800" height="1800" loading="lazy"></button></figure>
     <figure class="fig rv"><button class="zoom" data-src="img/frame-unday.jpg" data-t="UN Day" data-d="Event post"><img src="img/frame-unday-s.jpg" alt="Springdale UN Day post with a student at a laptop" width="900" height="900" loading="lazy"></button></figure>
     <figure class="fig rv"><button class="zoom" data-src="img/frame-fencing.jpg" data-t="Fencing demonstration" data-d="Event post"><img src="img/frame-fencing-s.jpg" alt="Springdale post of two fencers mid-bout in front of a crowd" width="900" height="900" loading="lazy"></button></figure>
     <figure class="fig rv"><button class="zoom" data-src="img/frame-archery.jpg" data-t="Archery" data-d="Event post"><img src="img/frame-archery-s.jpg" alt="Springdale post of a student drawing a bow" width="900" height="900" loading="lazy"></button></figure>

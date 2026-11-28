@@ -13,10 +13,15 @@
 <meta property="og:image" content="https://www.shadhussain.com/hero-v3-2500.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="hero-v3-2500.jpg" imagesrcset="hero-v3-1600.jpg 1600w, hero-v3-2500.jpg 2500w, hero-v3-4000.jpg 4000w, hero-v3-5460.jpg 5460w" imagesizes="100vw">
+<link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/anton-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}
+</style>
+<link rel="preload" as="image" href="hero-v3-2500.jpg" imagesrcset="hero-v3-1600.jpg 1600w, hero-v3-2500.jpg 2500w, hero-v3-3000.jpg 3000w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -155,7 +160,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .browser .pg{display:flex;flex-direction:column}
 .browser .pg div{transform:scaleY(0);transform-origin:top}
 .on .browser .pg div{transform:none;transition:transform .5s calc(var(--k) * 260ms + 400ms) cubic-bezier(.2,.8,.2,1)}
-.pg .b1{height:84px;background:url(hero-v3-2500.jpg) center 30%/cover;position:relative}
+.pg .b1{height:84px;background:url(hero-v3-1600.jpg) center 30%/cover;position:relative}
 .pg .b1::after{content:"";position:absolute;left:10px;bottom:10px;width:55%;height:12px;background:var(--white);box-shadow:0 -18px 0 var(--white)}
 .pg .b2{height:30px;background:#0a0a0a;border-top:1px solid #222;border-bottom:1px solid #222}
 .pg .b3{height:70px;background:var(--white);background-image:linear-gradient(90deg,#ddd 0 30%,transparent 30% 35%,#ddd 35% 65%,transparent 65% 70%,#ddd 70%);background-size:calc(100% - 20px) 46px;background-position:10px 12px;background-repeat:no-repeat}
@@ -414,7 +419,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <main id="top">
   <section class="landing" aria-labelledby="headline">
-    <img src="hero-v3-2500.jpg" srcset="hero-v3-1600.jpg 1600w, hero-v3-2500.jpg 2500w, hero-v3-4000.jpg 4000w, hero-v3-5460.jpg 5460w" sizes="100vw" alt="Shad Hussain in a navy suit and green plaid tie, smiling and gesturing in a bright office" width="2500" height="1407" fetchpriority="high">
+    <img src="hero-v3-2500.jpg" srcset="hero-v3-1600.jpg 1600w, hero-v3-2500.jpg 2500w, hero-v3-3000.jpg 3000w" sizes="100vw" alt="Shad Hussain in a navy suit and green plaid tie, smiling and gesturing in a bright office" width="2500" height="1407" fetchpriority="high">
     <div class="landing-copy">
       <h1 id="headline"><span class="sr">Shad Hussain: </span><span class="l">Events, Communications</span> <span class="l"><em>and</em> Creative Production</span></h1>
       <p><span class="l">For more than a decade I have brought people together through events, campaigns and media.</span> <span class="l">Today I do that and a little more at the New York State Senate.</span></p>
@@ -540,7 +545,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
             <ul class="chips fu" style="--d:650"><li>Google Flow</li><li>Veo</li></ul>
           </div>
           <div class="s-vis" aria-hidden="true"><div class="chain">
-            <figure class="fu" style="--d:400"><div class="fr"><img src="hero-v3-2500.jpg" alt="" style="object-position:54% 30%"></div><figcaption>Photo</figcaption></figure>
+            <figure class="fu" style="--d:400"><div class="fr"><img src="hero-v3-1600.jpg" alt="" loading="lazy" style="object-position:54% 30%"></div><figcaption>Photo</figcaption></figure>
             <span class="ar fu" style="--d:700">&rarr;</span>
             <figure class="fu" style="--d:900"><div class="fr"><img src="events.jpg" alt=""></div><figcaption>Flow</figcaption></figure>
             <span class="ar fu" style="--d:1200">&rarr;</span>

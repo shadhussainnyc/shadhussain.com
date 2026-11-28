@@ -71,6 +71,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .alt-link span{font-size:clamp(16px,1.4vw,19px);line-height:1.5;max-width:56ch}
 .alt-link b{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1.1;white-space:nowrap}
 .alt-link b i{font-style:normal;color:var(--red)}
+.alt-link{position:relative;overflow:hidden;isolation:isolate}
+.alt-link>div,.alt-link>b{position:relative;z-index:2}
+.alt-strip{position:absolute;inset:0;z-index:0;display:flex;align-items:center;pointer-events:none}
+.alt-strip .tr{display:flex;gap:10px;height:100%;padding:10px 0;animation:altrun 60s linear infinite;will-change:transform}
+.alt-strip img{height:100%;width:auto;display:block;filter:grayscale(.15)}
+.alt-link::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.84) 45%,rgba(10,10,10,.42) 75%,rgba(10,10,10,.6) 100%);transition:opacity .4s}
+.alt-link:hover::after,.alt-link:focus-visible::after{opacity:.85}
+.alt-link b i{display:inline-block;animation:altnudge 1.6s ease-in-out infinite}
+@keyframes altrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes altnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@media (max-width:700px){.alt-link::after{background:linear-gradient(180deg,rgba(10,10,10,.95),rgba(10,10,10,.82))}}
+@media (prefers-reduced-motion:reduce){.alt-strip .tr,.alt-link b i{animation:none}}
+
 .jump{display:flex;gap:28px;flex-wrap:wrap;margin-top:clamp(28px,3vw,40px)}
 .jump a{font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--black);padding-bottom:2px;display:inline-block;transition:transform .4s,border-color .2s;transform-origin:left center}
 .jump a:hover{transform:scale(1.08);border-color:var(--red)}
@@ -220,7 +233,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
   </div>
   <nav class="jump" aria-label="Jump to a brand"><a href="#springdale">Springdale International School</a><a href="#ksrm">KSRM Steel</a></nav>
-  <a class="alt-link" href="/photography/"><div><small>Looking for my photography and art?</small><span>This page is my brand and design work. My own photography and art have a page of their own.</span></div><b>See it here <i>&rarr;</i></b></a>
+  <a class="alt-link" href="/photography/"><span class="alt-strip" aria-hidden="true"><span class="tr"><img src="img/strip-1.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-2.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-3.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-4.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-5.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-6.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-7.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-8.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-9.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-10.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-1.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-2.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-3.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-4.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-5.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-6.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-7.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-8.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-9.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-10.jpg" alt="" loading="lazy" decoding="async"></span></span><div><small>Looking for my photography and art?</small><span>This page is my brand and design work. My own photography and art have a page of their own.</span></div><b>See it here <i>&rarr;</i></b></a>
 </div></section>
 
 <!-- 01 -->

@@ -333,6 +333,53 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gap.w{background:var(--alt)}
 .gap.b{background:var(--black)}
 
+/* showreel: full-bleed slideshow linking to the pillars */
+.reel{position:relative;display:block;height:clamp(460px,78vh,820px);overflow:hidden;background:#111;color:var(--white);text-decoration:none;isolation:isolate}
+.reel .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.reel .sl.on{opacity:1}
+.reel .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .ph img{transform:scale(1.04);transition:transform 6s linear;filter:grayscale(1) contrast(1.08) brightness(.78)}
+.reel .ph.on img{transform:scale(1.14)}
+.reel .pc .bg{filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.2)}
+.reel .pc .fg{position:absolute;top:50%;right:clamp(16px,9vw,160px);left:auto;width:auto;height:72%;max-width:52%;object-fit:contain;transform:translateY(-46%) rotate(4deg) scale(.96);box-shadow:0 30px 80px rgba(0,0,0,.55);transition:transform 4.5s cubic-bezier(.2,.7,.1,1)}
+.reel .pc.on .fg{transform:translateY(-50%) rotate(-2deg) scale(1)}
+.reel .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.7) 42%,rgba(17,17,17,.15) 80%),linear-gradient(0deg,rgba(17,17,17,.7),transparent 45%)}
+.reel .shp{position:absolute;z-index:3;pointer-events:none}
+.reel .ring{width:clamp(220px,34vw,520px);aspect-ratio:1;border:2px solid var(--red);border-radius:50%;right:-6vw;top:-14%;opacity:.8;animation:reelspin 26s linear infinite}
+.reel .ring::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--red);top:50%;left:-9px;margin-top:-9px}
+.reel .dots{width:clamp(120px,14vw,200px);aspect-ratio:1;right:30%;top:clamp(28px,6vw,72px);background:radial-gradient(circle,rgba(244,244,242,.45) 1.6px,transparent 2px) 0 0/16px 16px;animation:reelfloat 7s ease-in-out infinite}
+.reel .bar1{height:10px;width:clamp(140px,22vw,340px);background:var(--red);right:22%;bottom:16%;transform-origin:left center;animation:reelbar 5s cubic-bezier(.6,0,.2,1) infinite}
+.reel .tri{width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:44px solid rgba(244,244,242,.85);right:12%;bottom:34%;animation:reelspin 14s linear infinite reverse}
+.reel .sq{width:56px;height:56px;border:2px solid rgba(244,244,242,.6);left:60%;top:62%;animation:reelfloat 9s ease-in-out infinite reverse,reelspin 18s linear infinite}
+.reel-txt{position:absolute;z-index:4;left:var(--gutter-l);right:var(--gutter-r);bottom:clamp(36px,7vw,88px);max-width:1180px}
+.reel-txt small{display:block;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.reel-txt p{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(36px,4.9vw,80px);max-width:17ch;text-wrap:balance;transform-origin:left bottom;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.reel-txt p em{font-style:normal;color:var(--red)}
+.reel-go{display:inline-flex;align-items:center;gap:14px;margin-top:24px;font-weight:600;font-size:15px;letter-spacing:.04em}
+.reel-go i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#0A0A0A;font-style:normal;animation:reelnudge 1.6s ease-in-out infinite}
+.reel-go i svg{width:22px;height:22px}
+.reel:hover .reel-txt p,.reel:focus-visible .reel-txt p{transform:scale(1.03)}
+.reel:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.reel-pg{position:absolute;z-index:4;right:var(--gutter-r);bottom:clamp(36px,7vw,88px);display:flex;gap:6px}
+.reel-pg span{width:22px;height:3px;background:rgba(244,244,242,.3);transition:background .3s}
+.reel-pg span.on{background:var(--red)}
+@keyframes reelspin{to{rotate:360deg}}
+@keyframes reelfloat{0%,100%{translate:0 0}50%{translate:0 -18px}}
+@keyframes reelbar{0%{transform:scaleX(0)}45%,70%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right center}}
+@keyframes reelnudge{0%,100%{translate:0 0}50%{translate:0 6px}}
+@media (max-width:760px){
+  .reel{height:clamp(520px,82vh,720px)}
+  .reel .shade{background:linear-gradient(0deg,rgba(17,17,17,.95) 0%,rgba(17,17,17,.75) 45%,rgba(17,17,17,.2) 85%)}
+  .reel .bar1{right:auto;left:var(--gutter-l);bottom:auto;top:20px;width:120px;height:8px}
+  .reel .dots{right:var(--gutter-r);top:auto;bottom:64%}
+  .reel .pc .fg{right:50%;max-width:72%;height:30%;top:26%;transform:translate(50%,-46%) rotate(4deg) scale(.96)}
+  .reel .pc.on .fg{transform:translate(50%,-50%) rotate(-2deg) scale(1)}
+  .reel .sq,.reel .tri{display:none}
+  .reel-pg{display:none}
+}
+@media (prefers-reduced-motion: reduce){.reel .shp,.reel-go i{animation:none}.reel .sl img,.reel .pc .fg{transition:none}}
+
+#work{scroll-margin-top:64px}
 /* marquee */
 .marquee{background:var(--black);color:var(--white);padding-block:clamp(40px,6vw,72px);overflow:hidden}
 .marquee h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--white);
@@ -574,6 +621,31 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </ul>
     </div>
   </section>
+
+  <a class="reel" href="#work" aria-label="Click here to see my body of work across events, communications and press">
+    <div class="reel-sl" aria-hidden="true">
+      <div class="sl ph on"><img src="/events/img/pan-ribbon.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/padma-sketch.jpg" alt="" decoding="async"><img class="fg" src="/creative/img/padma-sketch.jpg" alt="" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/investiture.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/cal-2-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/cal-2-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/pan-choir.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/tailored-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/tailored-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/puppet-audience.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/thirty-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/thirty-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/author-room.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/dec14-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/dec14-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/bazaar-sushi.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/mug-pen-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/mug-pen-s.jpg" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <span class="shp ring" aria-hidden="true"></span><span class="shp dots" aria-hidden="true"></span><span class="shp bar1" aria-hidden="true"></span><span class="shp tri" aria-hidden="true"></span><span class="shp sq" aria-hidden="true"></span>
+    <div class="reel-txt">
+      <small>Events and creative work</small>
+      <p>Click here to see <em>my body of work</em> across events, communications and press.</p>
+      <span class="reel-go">See the work <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></i></span>
+    </div>
+    <div class="reel-pg" aria-hidden="true"></div>
+  </a>
 
   <section class="pillars" id="work" aria-labelledby="whatido">
     <div class="pillars-in">
@@ -840,6 +912,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  var r=document.querySelector('.reel');if(!r)return;
+  var sl=r.querySelectorAll('.sl'),pg=r.querySelector('.reel-pg'),n=0,t=null;
+  for(var i=0;i<sl.length;i++){var d=document.createElement('span');if(!i)d.className='on';pg.appendChild(d)}
+  var ds=pg.children;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function next(){sl[n].classList.remove('on');ds[n].className='';n=(n+1)%sl.length;sl[n].classList.add('on');ds[n].className='on'}
+  function go(){if(!t)t=setInterval(next,3800)}function stop(){clearInterval(t);t=null}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){e[0].isIntersecting?go():stop()}).observe(r)}else go();
 })();
 </script>
 </body>

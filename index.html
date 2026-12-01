@@ -333,18 +333,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gap.w{background:var(--alt)}
 .gap.b{background:var(--black)}
 
-/* showreel: full-bleed comic-style page flip linking to the pillars */
+/* showreel: full-bleed photos dropping onto a pile, linking to the pillars */
 .reel{position:relative;display:block;height:clamp(460px,78vh,820px);--rh:clamp(460px,78vh,820px);overflow:hidden;color:var(--white);text-decoration:none;isolation:isolate;
   background:radial-gradient(ellipse at 72% 45%,#3a3320 0%,#1c1c1c 45%,#121212 100%)}
 .reel::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,192,0,.16) 1.4px,transparent 1.8px) 0 0/14px 14px;-webkit-mask:linear-gradient(90deg,transparent 30%,#000 75%);mask:linear-gradient(90deg,transparent 30%,#000 75%)}
 .reel-sl{position:absolute;inset:0;perspective:1600px;z-index:1}
-.reel .sl{position:absolute;top:50%;right:-5vw;translate:var(--x,0px) calc(-50% + var(--y,0px));rotate:var(--r,0deg);transform-origin:left center;opacity:0;will-change:transform;backface-visibility:hidden}
+.reel .sl{position:absolute;top:50%;right:-5vw;translate:var(--x,0px) calc(-50% + var(--y,0px));rotate:var(--r,0deg);transform-origin:center center;opacity:0;will-change:transform;backface-visibility:hidden}
 .reel .sl.on{opacity:1}
 .reel .sl img{display:block;width:62vw;height:calc(var(--rh) * 1.08);object-fit:cover;border:8px solid #F4F4F2;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.reel .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%);opacity:0;pointer-events:none}
-.reel .sl.flip{animation:pageflip .32s cubic-bezier(.22,.75,.25,1) both}
-.reel .sl.flip::after{animation:pageshade .32s ease-out both}
-@keyframes pageflip{from{transform:perspective(2200px) rotateY(80deg)}to{transform:perspective(2200px) rotateY(0deg)}}
+.reel .sl::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none}
+.reel .sl.flip{animation:pagedrop .38s cubic-bezier(.55,0,.75,.2) both}
+.reel .sl.flip::after{animation:pageshade .38s ease-out both}
+.reel .sl.flip img{animation:dropshadow .38s ease-in both}
+@keyframes pagedrop{0%{transform:translate(-2vw,-6vh) scale(1.45) rotate(var(--rr,0deg));opacity:0}18%{opacity:1}72%{transform:translate(0,0) scale(.985) rotate(0deg);animation-timing-function:cubic-bezier(.2,.6,.3,1)}86%{transform:scale(1.008)}100%{transform:none;opacity:1}}
+@keyframes dropshadow{from{box-shadow:0 70px 120px rgba(0,0,0,.25)}to{box-shadow:0 24px 60px rgba(0,0,0,.6)}}
 @keyframes pageshade{from{opacity:1}to{opacity:0}}
 .reel .shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(18,18,18,.92) 0%,rgba(18,18,18,.75) 30%,rgba(18,18,18,.2) 52%,rgba(18,18,18,0) 62%)}
 .reel .shp{position:absolute;z-index:3;pointer-events:none}
@@ -954,7 +956,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function rnd(a,b){return (a+Math.random()*(b-a)).toFixed(1)}
   function show(i){
     var prev=n;n=i;var s=sl[n];
-    s.style.zIndex=++z;s.style.setProperty('--r',rnd(-3,3)+'deg');s.style.setProperty('--x',rnd(-24,24)+'px');s.style.setProperty('--y',rnd(-16,16)+'px');
+    s.style.zIndex=++z;var sg=(n%2?1:-1);s.style.setProperty('--r',(sg*rnd(2.5,8))+'deg');s.style.setProperty('--rr',(sg*rnd(3,7))+'deg');s.style.setProperty('--x',rnd(-48,48)+'px');s.style.setProperty('--y',rnd(-28,28)+'px');
     s.classList.remove('flip');void s.offsetWidth;s.dataset.t0=performance.now();s.classList.add('on','flip');
     ds[prev].className='';ds[n].className='on';
     var old=sl[(n-5+sl.length)%sl.length];if(old!==s)old.classList.remove('on','flip');

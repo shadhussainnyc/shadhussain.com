@@ -359,7 +359,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .reel-txt p{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(36px,4.9vw,80px);max-width:17ch;text-wrap:balance;transform-origin:left bottom;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 .reel-txt p em{font-style:normal;color:var(--red)}
 .reel-go{display:inline-flex;align-items:center;gap:14px;margin-top:24px;font-weight:600;font-size:15px;letter-spacing:.04em}
-.reel-go i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#0A0A0A;font-style:normal;animation:reelnudge 1.6s ease-in-out infinite}
+.reel-go i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:#0A0A0A;font-style:normal;animation:reelthrob 2.6s ease-in-out infinite}
 .reel-go i svg{width:22px;height:22px}
 .reel:hover .reel-txt p,.reel:focus-visible .reel-txt p{transform:scale(1.03)}
 .reel:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
@@ -369,7 +369,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes reelspin{to{rotate:360deg}}
 @keyframes reelfloat{0%,100%{translate:0 0}50%{translate:0 -18px}}
 @keyframes reelbar{0%{transform:scaleX(0)}45%,70%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right center}}
-@keyframes reelnudge{0%,100%{translate:0 0}50%{translate:0 6px}}
+@keyframes reelthrob{0%,100%{scale:1;box-shadow:0 0 0 0 rgba(255,192,0,.45)}50%{scale:1.12;box-shadow:0 0 0 10px rgba(255,192,0,0)}}
 @media (max-width:760px){
   .reel{height:clamp(540px,84vh,740px);--rh:clamp(540px,84vh,740px)}
   .reel::before{-webkit-mask:linear-gradient(180deg,#000 10%,transparent 60%);mask:linear-gradient(180deg,#000 10%,transparent 60%)}

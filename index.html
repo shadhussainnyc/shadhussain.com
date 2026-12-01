@@ -335,14 +335,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* showreel: full-bleed slideshow linking to the pillars */
 .reel{position:relative;display:block;height:clamp(460px,78vh,820px);overflow:hidden;background:#111;color:var(--white);text-decoration:none;isolation:isolate}
-.reel .sl{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+.reel .sl{position:absolute;inset:0;opacity:0;transform-origin:left center;backface-visibility:hidden}
+.reel .sl.flip{animation:pageflip .26s cubic-bezier(.25,.7,.2,1) both}
+.reel .sl.flip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 35%);animation:pageshade .26s ease-out both;pointer-events:none}
+@keyframes pageflip{from{transform:perspective(1400px) rotateY(-82deg) translateX(4%);filter:brightness(1.5)}to{transform:none;filter:none}}
+@keyframes pageshade{from{opacity:1}to{opacity:0}}
+.reel-sl{position:absolute;inset:0;perspective:1400px}
 .reel .sl.on{opacity:1}
 .reel .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel .ph img{transform:scale(1.04);transition:transform 2.6s linear;filter:grayscale(1) contrast(1.08) brightness(.78)}
-.reel .ph.on img{transform:scale(1.14)}
-.reel .pc .bg{filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.2)}
-.reel .pc .fg{position:absolute;top:50%;right:clamp(16px,9vw,160px);left:auto;width:auto;height:72%;max-width:52%;object-fit:contain;transform:translateY(-46%) rotate(4deg) scale(.96);box-shadow:0 30px 80px rgba(0,0,0,.55);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
-.reel .pc.on .fg{transform:translateY(-50%) rotate(-2deg) scale(1)}
+.reel .ph img{transform:scale(1.06);filter:grayscale(1) contrast(1.08) brightness(.78)}
+
+.reel .pc .bg{filter:blur(28px) brightness(.5) saturate(1.1);transform:scale(1.2)}
+.reel .pc .fg{outline:6px solid #F4F4F2;outline-offset:-6px}
+.reel .pc .fg{position:absolute;top:50%;right:clamp(16px,9vw,160px);left:auto;width:auto;height:72%;max-width:52%;object-fit:contain;transform:translateY(-50%) rotate(-2deg);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+
 .reel .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.7) 42%,rgba(17,17,17,.15) 80%),linear-gradient(0deg,rgba(17,17,17,.7),transparent 45%)}
 .reel .shp{position:absolute;z-index:3;pointer-events:none}
 .reel .ring{width:clamp(220px,34vw,520px);aspect-ratio:1;border:2px solid var(--red);border-radius:50%;right:-6vw;top:-14%;opacity:.8;animation:reelspin 26s linear infinite}
@@ -372,12 +378,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .reel .shade{background:linear-gradient(0deg,rgba(17,17,17,.95) 0%,rgba(17,17,17,.75) 45%,rgba(17,17,17,.2) 85%)}
   .reel .bar1{right:auto;left:var(--gutter-l);bottom:auto;top:20px;width:120px;height:8px}
   .reel .dots{right:var(--gutter-r);top:auto;bottom:64%}
-  .reel .pc .fg{right:50%;max-width:72%;height:30%;top:26%;transform:translate(50%,-46%) rotate(4deg) scale(.96)}
-  .reel .pc.on .fg{transform:translate(50%,-50%) rotate(-2deg) scale(1)}
+  .reel .pc .fg{right:50%;max-width:72%;height:30%;top:26%;transform:translate(50%,-50%) rotate(-2deg)}
   .reel .sq,.reel .tri{display:none}
   .reel-pg{display:none}
 }
-@media (prefers-reduced-motion: reduce){.reel .shp,.reel-go i{animation:none}.reel .sl img,.reel .pc .fg{transition:none}}
+@media (prefers-reduced-motion: reduce){.reel .shp,.reel-go i{animation:none}.reel .sl.flip,.reel .sl.flip::after{animation:none}}
 
 #work{scroll-margin-top:64px}
 /* marquee */
@@ -624,44 +629,44 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <a class="reel" href="#work" aria-label="Click here to see my body of work across events, communications and press">
     <div class="reel-sl" aria-hidden="true">
-      <div class="sl ph on"><img src="/events/img/pan-ribbon.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/padma-sketch.jpg" alt="" decoding="async"><img class="fg" src="/creative/img/padma-sketch.jpg" alt="" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/investiture.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/cal-2-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/cal-2-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/pan-choir.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/tailored-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/tailored-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/puppet-audience.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/thirty-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/thirty-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/athletics-medal1.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/dec14-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/dec14-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/author-room.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/mug-pen-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/mug-pen-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/bazaar-sushi.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/kanchpur-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/kanchpur-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/camp-tyres.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/cal-4-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/cal-4-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/pan-fashion.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/quake-red.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/quake-red.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/falgun.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/bare-inner-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/bare-inner-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/puppet-stage.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/lalkhan-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/lalkhan-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/author-hands.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/frame-medals-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/frame-medals-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/halloween.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/cal-1-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/cal-1-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/camp-net.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/moghbazar-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/moghbazar-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/bazaar-drinks.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/pen-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/pen-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/athletics-medal2.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl pc"><img class="bg" src="/creative/img/cal-5-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/cal-5-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/charity.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/camp-pingpong.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/dear.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/author-reading.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/bazaar-popsicle.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/camp-tyres-b-s.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/pan-ribbon-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/pan-ribbon-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/padma-sketch.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/padma-sketch.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/investiture-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/investiture-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/cal-2-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/cal-2-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/pan-choir-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/pan-choir-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/tailored-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/tailored-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/puppet-audience-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/puppet-audience-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/thirty-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/thirty-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/athletics-medal1-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/athletics-medal1-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/dec14-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/dec14-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/author-room-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/author-room-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/mug-pen-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/mug-pen-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/bazaar-sushi-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/bazaar-sushi-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/kanchpur-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/kanchpur-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/camp-tyres-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/camp-tyres-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/cal-4-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/cal-4-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/pan-fashion-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/pan-fashion-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/quake-red.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/quake-red.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/falgun-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/falgun-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/bare-inner-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/bare-inner-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/puppet-stage-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/puppet-stage-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/lalkhan-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/lalkhan-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/author-hands-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/author-hands-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/frame-medals-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/frame-medals-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/halloween-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/halloween-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/cal-1-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/cal-1-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/camp-net-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/camp-net-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/moghbazar-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/moghbazar-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/bazaar-drinks-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/bazaar-drinks-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/pen-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/pen-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/athletics-medal2-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/athletics-medal2-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/creative/img/cal-5-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/cal-5-s.jpg" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/charity-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/charity-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/camp-pingpong-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/camp-pingpong-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/dear-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/dear-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/author-reading-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/author-reading-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/bazaar-popsicle-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/bazaar-popsicle-s.webp" alt="" decoding="async"></div>
+      <div class="sl pc"><img class="bg" data-src="/events/img/camp-tyres-b-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/camp-tyres-b-s.webp" alt="" decoding="async"></div>
     </div>
     <div class="shade" aria-hidden="true"></div>
     <span class="shp ring" aria-hidden="true"></span><span class="shp dots" aria-hidden="true"></span><span class="shp bar1" aria-hidden="true"></span><span class="shp tri" aria-hidden="true"></span><span class="shp sq" aria-hidden="true"></span>
@@ -943,13 +948,29 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <script>
 (function(){
   var r=document.querySelector('.reel');if(!r)return;
-  var sl=r.querySelectorAll('.sl'),pg=r.querySelector('.reel-pg'),n=0,t=null;
+  var sl=r.querySelectorAll('.sl'),pg=r.querySelector('.reel-pg'),n=0,z=1,t=null,loaded=false;
   for(var i=0;i<sl.length;i++){var d=document.createElement('span');if(!i)d.className='on';pg.appendChild(d)}
   var ds=pg.children;
+  function load(){if(loaded)return;loaded=true;r.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src')})}
+  function show(i){
+    var prev=n;n=i;var s=sl[n];s.style.zIndex=++z;s.classList.remove('flip');void s.offsetWidth;s.classList.add('on','flip');
+    ds[prev].className='';ds[n].className='on';
+    var old=sl[(n-2+sl.length)%sl.length];setTimeout(function(){if(old!==sl[n]&&old!==sl[(n-1+sl.length)%sl.length])old.classList.remove('on','flip')},300);
+  }
+  // first slide visible right away
+  sl[0].querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src')});
+  sl[0].classList.add('on');sl[0].style.zIndex=1;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  function next(){sl[n].classList.remove('on');ds[n].className='';n=(n+1)%sl.length;sl[n].classList.add('on');ds[n].className='on'}
-  function go(){if(!t)t=setInterval(next,1600)}function stop(){clearInterval(t);t=null}
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){e[0].isIntersecting?go():stop()}).observe(r)}else go();
+  var FAST=170,HOLD=1500;
+  function tick(){
+    var nx=(n+1)%sl.length;show(nx);
+    t=setTimeout(tick,(nx===0||nx===Math.floor(sl.length/2))?HOLD:FAST);
+  }
+  function go(){if(!t)t=setTimeout(tick,700)}function stop(){clearTimeout(t);t=null}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){if(e[0].isIntersecting)load()},{rootMargin:'800px 0px'}).observe(r);
+    new IntersectionObserver(function(e){e[0].isIntersecting?go():stop()}).observe(r);
+  }else{load();go()}
 })();
 </script>
 </body>

@@ -703,7 +703,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <span class="more">View communications</span>
         </a></li>
         <li><a class="card" href="/creative/">
-          <div class="ph"><img src="/card-creative-1000.webp" srcset="/card-creative-600.webp 600w, /card-creative-1000.webp 1000w" sizes="(min-width: 820px) 30vw, 88vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A creative studio desk covered in editorial layouts, architectural sketches, a yellow and black sports poster, a colour swatch fan and a camera"></div>
+          <div class="ph pile" role="img" aria-label="Ads, calendars and social posts I designed, landing one after another on a pile"><div class="ps"><img data-src="/creative/img/padma-sketch.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/cal-2-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/tailored-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/thirty-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/dec14-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/mug-pen-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/kanchpur-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/cal-4-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/quake-red.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/bare-inner-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/lalkhan-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/frame-medals-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/cal-1-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/moghbazar-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/pen-s.jpg" alt="" decoding="async"></div><div class="ps"><img data-src="/creative/img/cal-5-s.jpg" alt="" decoding="async"></div></div>
           <h3>Creative</h3>
           <p>Design, photography and video for brands and campaigns, made in Photoshop, Illustrator and Premiere Pro.</p>
           <span class="more">View creative work</span>
@@ -986,7 +986,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </script>
 <script>
 (function(){
-  var ph=document.querySelector('.ph.pile');if(!ph)return;
+  document.querySelectorAll('.ph.pile').forEach(function(ph){
   var sl=ph.querySelectorAll('.ps'),n=-1,z=1,t=null,vis=false,loaded=false,
       still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function rnd(a,b){return a+Math.random()*(b-a)}
@@ -1001,6 +1001,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function tick(){clearTimeout(t);if(!vis||document.hidden)return;show();t=setTimeout(tick,500)} // 120 BPM
   new IntersectionObserver(function(e){if(e[0].isIntersecting)load();vis=e[0].isIntersecting;if(still){if(n<0&&vis)show();return}vis?tick():clearTimeout(t)},{rootMargin:'400px 0px'}).observe(ph);
   document.addEventListener('visibilitychange',function(){if(!still)document.hidden?clearTimeout(t):tick()});
+  });
 })();
 </script>
 </body>

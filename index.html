@@ -419,6 +419,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes cardgleam{0%{transform:translateX(-130%)}45%,100%{transform:translateX(130%)}}
 @media (prefers-reduced-motion: reduce){.ph::after{animation:none;display:none}}
 .card:hover .ph,.card:focus-visible .ph{transform:scale(1.08);z-index:2}
+.ph.pile{background:radial-gradient(ellipse at 50% 55%,#33301f 0%,#222 60%,#1c1c1c 100%)}
+.pile .ps{position:absolute;left:10%;top:12%;width:80%;height:76%;rotate:var(--r,0deg);translate:var(--x,0px) var(--y,0px);opacity:0;will-change:transform}
+.pile .ps.on{opacity:1}
+.pile .ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:5px solid #F4F4F2;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.pile .ps.drop{animation:pagedrop .38s cubic-bezier(.55,0,.75,.2) both}
+.pile .ps.drop img{animation:dropshadow .38s ease-in both}
+@media (prefers-reduced-motion: reduce){.pile .ps.drop,.pile .ps.drop img{animation:none}}
 .card h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(36px,3.6vw,52px);line-height:1.1;margin:0;text-wrap:balance}
 .card p{margin:0;color:var(--grey-w);max-width:34ch}
 .card .more{font-size:14px;font-weight:600;letter-spacing:.04em;border-bottom:1.5px solid var(--white);width:fit-content;padding-bottom:2px}
@@ -684,7 +691,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <h2 id="whatido">My best work</h2>
       <ul class="cards">
         <li><a class="card" href="/events/">
-          <div class="ph"><img src="/card-events-1000.webp" srcset="/card-events-600.webp 600w, /card-events-1000.webp 1000w" sizes="(min-width: 820px) 30vw, 88vw" width="1000" height="1250" loading="lazy" decoding="async" alt="An event production desk in front of a lit stage with a panel discussion: a tablet showing an event run-of-show, a seating floor plan, a camera, a headset, a banquet photo and an Event Production pass"></div>
+          <div class="ph pile" role="img" aria-label="Photos from school events I ran, landing one after another on a pile"><div class="ps"><img data-src="/events/img/pan-ribbon-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/investiture-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/athletics-medal1-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/puppet-stage-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/bazaar-sushi-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/camp-tyres-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/author-reading-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/falgun-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/pan-choir-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/halloween-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/camp-net-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/bazaar-drinks-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/puppet-audience-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/charity-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/pan-fashion-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/athletics-medal2-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/author-room-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/camp-pingpong-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/dear-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/bazaar-popsicle-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/author-hands-s.webp" alt="" decoding="async"></div><div class="ps"><img data-src="/events/img/camp-tyres-b-s.webp" alt="" decoding="async"></div></div>
           <h3>Events</h3>
           <p>Twenty-plus events a year at Springdale International School, the largest for 700+ guests.</p>
           <span class="more">View events</span>
@@ -975,6 +982,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     new IntersectionObserver(function(e){if(e[0].isIntersecting)load()},{rootMargin:'800px 0px'}).observe(r);
     new IntersectionObserver(function(e){e[0].isIntersecting?go():stop()}).observe(r);
   }else{load();go()}
+})();
+</script>
+<script>
+(function(){
+  var ph=document.querySelector('.ph.pile');if(!ph)return;
+  var sl=ph.querySelectorAll('.ps'),n=-1,z=1,t=null,vis=false,loaded=false,
+      still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function load(){if(loaded)return;loaded=true;sl.forEach(function(d){var i=d.firstChild;i.src=i.getAttribute('data-src')})}
+  function show(){
+    n=(n+1)%sl.length;var s=sl[n],sg=n%2?1:-1;
+    s.style.zIndex=++z;s.style.setProperty('--r',(sg*rnd(3,10)).toFixed(1)+'deg');s.style.setProperty('--rr',(sg*rnd(3,7)).toFixed(1)+'deg');
+    s.style.setProperty('--x',rnd(-14,14).toFixed(0)+'px');s.style.setProperty('--y',rnd(-10,10).toFixed(0)+'px');
+    s.classList.remove('drop');void s.offsetWidth;s.dataset.t0=performance.now();s.classList.add('on','drop');
+    var old=sl[(n-5+sl.length)%sl.length];if(old!==s)old.classList.remove('on','drop');
+  }
+  function tick(){clearTimeout(t);if(!vis||document.hidden)return;show();t=setTimeout(tick,500)} // 120 BPM
+  new IntersectionObserver(function(e){if(e[0].isIntersecting)load();vis=e[0].isIntersecting;if(still){if(n<0&&vis)show();return}vis?tick():clearTimeout(t)},{rootMargin:'400px 0px'}).observe(ph);
+  document.addEventListener('visibilitychange',function(){if(!still)document.hidden?clearTimeout(t):tick()});
 })();
 </script>
 </body>

@@ -335,13 +335,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* showreel: full-bleed slideshow linking to the pillars */
 .reel{position:relative;display:block;height:clamp(460px,78vh,820px);overflow:hidden;background:#111;color:var(--white);text-decoration:none;isolation:isolate}
-.reel .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.reel .sl{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
 .reel .sl.on{opacity:1}
 .reel .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel .ph img{transform:scale(1.04);transition:transform 6s linear;filter:grayscale(1) contrast(1.08) brightness(.78)}
+.reel .ph img{transform:scale(1.04);transition:transform 2.6s linear;filter:grayscale(1) contrast(1.08) brightness(.78)}
 .reel .ph.on img{transform:scale(1.14)}
 .reel .pc .bg{filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.2)}
-.reel .pc .fg{position:absolute;top:50%;right:clamp(16px,9vw,160px);left:auto;width:auto;height:72%;max-width:52%;object-fit:contain;transform:translateY(-46%) rotate(4deg) scale(.96);box-shadow:0 30px 80px rgba(0,0,0,.55);transition:transform 4.5s cubic-bezier(.2,.7,.1,1)}
+.reel .pc .fg{position:absolute;top:50%;right:clamp(16px,9vw,160px);left:auto;width:auto;height:72%;max-width:52%;object-fit:contain;transform:translateY(-46%) rotate(4deg) scale(.96);box-shadow:0 30px 80px rgba(0,0,0,.55);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
 .reel .pc.on .fg{transform:translateY(-50%) rotate(-2deg) scale(1)}
 .reel .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.7) 42%,rgba(17,17,17,.15) 80%),linear-gradient(0deg,rgba(17,17,17,.7),transparent 45%)}
 .reel .shp{position:absolute;z-index:3;pointer-events:none}
@@ -360,8 +360,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .reel-go i svg{width:22px;height:22px}
 .reel:hover .reel-txt p,.reel:focus-visible .reel-txt p{transform:scale(1.03)}
 .reel:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-.reel-pg{position:absolute;z-index:4;right:var(--gutter-r);bottom:clamp(36px,7vw,88px);display:flex;gap:6px}
-.reel-pg span{width:22px;height:3px;background:rgba(244,244,242,.3);transition:background .3s}
+.reel-pg{position:absolute;z-index:4;right:var(--gutter-r);bottom:clamp(36px,7vw,88px);display:flex;gap:4px}
+.reel-pg span{width:10px;height:3px;background:rgba(244,244,242,.3);transition:background .3s}
 .reel-pg span.on{background:var(--red)}
 @keyframes reelspin{to{rotate:360deg}}
 @keyframes reelfloat{0%,100%{translate:0 0}50%{translate:0 -18px}}
@@ -632,10 +632,36 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="sl pc"><img class="bg" src="/creative/img/tailored-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/tailored-s.jpg" alt="" loading="lazy" decoding="async"></div>
       <div class="sl ph"><img src="/events/img/puppet-audience.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="sl pc"><img class="bg" src="/creative/img/thirty-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/thirty-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/author-room.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/athletics-medal1.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="sl pc"><img class="bg" src="/creative/img/dec14-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/dec14-s.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="sl ph"><img src="/events/img/bazaar-sushi.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/author-room.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="sl pc"><img class="bg" src="/creative/img/mug-pen-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/mug-pen-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/bazaar-sushi.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/kanchpur-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/kanchpur-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/camp-tyres.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/cal-4-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/cal-4-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/pan-fashion.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/quake-red.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/quake-red.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/falgun.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/bare-inner-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/bare-inner-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/puppet-stage.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/lalkhan-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/lalkhan-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/author-hands.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/frame-medals-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/frame-medals-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/halloween.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/cal-1-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/cal-1-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/camp-net.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/moghbazar-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/moghbazar-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/bazaar-drinks.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/pen-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/pen-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/athletics-medal2.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl pc"><img class="bg" src="/creative/img/cal-5-s.jpg" alt="" loading="lazy" decoding="async"><img class="fg" src="/creative/img/cal-5-s.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/charity.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/camp-pingpong.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/dear.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/author-reading.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/bazaar-popsicle.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sl ph"><img src="/events/img/camp-tyres-b-s.webp" alt="" loading="lazy" decoding="async"></div>
     </div>
     <div class="shade" aria-hidden="true"></div>
     <span class="shp ring" aria-hidden="true"></span><span class="shp dots" aria-hidden="true"></span><span class="shp bar1" aria-hidden="true"></span><span class="shp tri" aria-hidden="true"></span><span class="shp sq" aria-hidden="true"></span>
@@ -922,7 +948,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   var ds=pg.children;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   function next(){sl[n].classList.remove('on');ds[n].className='';n=(n+1)%sl.length;sl[n].classList.add('on');ds[n].className='on'}
-  function go(){if(!t)t=setInterval(next,3800)}function stop(){clearInterval(t);t=null}
+  function go(){if(!t)t=setInterval(next,1600)}function stop(){clearInterval(t);t=null}
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){e[0].isIntersecting?go():stop()}).observe(r)}else go();
 })();
 </script>

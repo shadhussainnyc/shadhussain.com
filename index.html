@@ -333,23 +333,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gap.w{background:var(--alt)}
 .gap.b{background:var(--black)}
 
-/* showreel: full-bleed slideshow linking to the pillars */
-.reel{position:relative;display:block;height:clamp(460px,78vh,820px);overflow:hidden;background:#111;color:var(--white);text-decoration:none;isolation:isolate}
-.reel .sl{position:absolute;inset:0;opacity:0;transform-origin:left center;backface-visibility:hidden}
-.reel .sl.flip{animation:pageflip .26s cubic-bezier(.25,.7,.2,1) both}
-.reel .sl.flip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 35%);animation:pageshade .26s ease-out both;pointer-events:none}
-@keyframes pageflip{from{transform:perspective(1400px) rotateY(-82deg) translateX(4%);filter:brightness(1.5)}to{transform:none;filter:none}}
-@keyframes pageshade{from{opacity:1}to{opacity:0}}
-.reel-sl{position:absolute;inset:0;perspective:1400px}
+/* showreel: full-bleed comic-style page flip linking to the pillars */
+.reel{position:relative;display:block;height:clamp(460px,78vh,820px);--rh:clamp(460px,78vh,820px);overflow:hidden;color:var(--white);text-decoration:none;isolation:isolate;
+  background:radial-gradient(ellipse at 72% 45%,#3a3320 0%,#1c1c1c 45%,#121212 100%)}
+.reel::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,192,0,.16) 1.4px,transparent 1.8px) 0 0/14px 14px;-webkit-mask:linear-gradient(90deg,transparent 30%,#000 75%);mask:linear-gradient(90deg,transparent 30%,#000 75%)}
+.reel-sl{position:absolute;inset:0;perspective:1600px;z-index:1}
+.reel .sl{position:absolute;top:50%;right:clamp(16px,9vw,170px);translate:var(--x,0px) calc(-50% + var(--y,0px));rotate:var(--r,0deg);transform-origin:left center;opacity:0;will-change:transform;backface-visibility:hidden}
 .reel .sl.on{opacity:1}
-.reel .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel .ph img{transform:scale(1.06);filter:grayscale(1) contrast(1.08) brightness(.78)}
-
-.reel .pc .bg{filter:blur(28px) brightness(.5) saturate(1.1);transform:scale(1.2)}
-.reel .pc .fg{outline:6px solid #F4F4F2;outline-offset:-6px}
-.reel .pc .fg{position:absolute;top:50%;right:clamp(16px,9vw,160px);left:auto;width:auto;height:72%;max-width:52%;object-fit:contain;transform:translateY(-50%) rotate(-2deg);box-shadow:0 30px 80px rgba(0,0,0,.55)}
-
-.reel .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.7) 42%,rgba(17,17,17,.15) 80%),linear-gradient(0deg,rgba(17,17,17,.7),transparent 45%)}
+.reel .sl img{display:block;width:auto;height:auto;max-height:calc(var(--rh) * .74);max-width:min(50vw,780px);border:6px solid #F4F4F2;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.reel .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%);opacity:0;pointer-events:none}
+.reel .sl.flip{animation:pageflip .32s cubic-bezier(.22,.75,.25,1) both}
+.reel .sl.flip::after{animation:pageshade .32s ease-out both}
+@keyframes pageflip{from{transform:perspective(2200px) rotateY(80deg)}to{transform:perspective(2200px) rotateY(0deg)}}
+@keyframes pageshade{from{opacity:1}to{opacity:0}}
+.reel .shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(18,18,18,.85) 0%,rgba(18,18,18,.35) 40%,rgba(18,18,18,0) 60%)}
 .reel .shp{position:absolute;z-index:3;pointer-events:none}
 .reel .ring{width:clamp(220px,34vw,520px);aspect-ratio:1;border:2px solid var(--red);border-radius:50%;right:-6vw;top:-14%;opacity:.8;animation:reelspin 26s linear infinite}
 .reel .ring::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--red);top:50%;left:-9px;margin-top:-9px}
@@ -374,11 +371,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes reelbar{0%{transform:scaleX(0)}45%,70%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right center}}
 @keyframes reelnudge{0%,100%{translate:0 0}50%{translate:0 6px}}
 @media (max-width:760px){
-  .reel{height:clamp(520px,82vh,720px)}
-  .reel .shade{background:linear-gradient(0deg,rgba(17,17,17,.95) 0%,rgba(17,17,17,.75) 45%,rgba(17,17,17,.2) 85%)}
+  .reel{height:clamp(540px,84vh,740px);--rh:clamp(540px,84vh,740px)}
+  .reel::before{-webkit-mask:linear-gradient(180deg,#000 10%,transparent 60%);mask:linear-gradient(180deg,#000 10%,transparent 60%)}
+  .reel .shade{background:linear-gradient(0deg,rgba(18,18,18,.96) 0%,rgba(18,18,18,.8) 45%,rgba(18,18,18,0) 70%)}
+  .reel .sl{top:25%;right:50%;translate:calc(50% + var(--x,0px)) calc(-50% + var(--y,0px))}
+  .reel .sl img{max-height:calc(var(--rh) * .32);max-width:80vw;border-width:4px}
   .reel .bar1{right:auto;left:var(--gutter-l);bottom:auto;top:20px;width:120px;height:8px}
   .reel .dots{right:var(--gutter-r);top:auto;bottom:64%}
-  .reel .pc .fg{right:50%;max-width:72%;height:30%;top:26%;transform:translate(50%,-50%) rotate(-2deg)}
   .reel .sq,.reel .tri{display:none}
   .reel-pg{display:none}
 }
@@ -629,44 +628,44 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <a class="reel" href="#work" aria-label="Click here to see my body of work across events, communications and press">
     <div class="reel-sl" aria-hidden="true">
-      <div class="sl pc"><img class="bg" data-src="/events/img/pan-ribbon-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/pan-ribbon-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/padma-sketch.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/padma-sketch.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/investiture-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/investiture-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/cal-2-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/cal-2-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/pan-choir-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/pan-choir-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/tailored-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/tailored-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/puppet-audience-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/puppet-audience-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/thirty-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/thirty-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/athletics-medal1-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/athletics-medal1-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/dec14-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/dec14-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/author-room-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/author-room-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/mug-pen-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/mug-pen-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/bazaar-sushi-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/bazaar-sushi-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/kanchpur-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/kanchpur-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/camp-tyres-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/camp-tyres-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/cal-4-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/cal-4-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/pan-fashion-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/pan-fashion-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/quake-red.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/quake-red.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/falgun-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/falgun-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/bare-inner-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/bare-inner-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/puppet-stage-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/puppet-stage-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/lalkhan-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/lalkhan-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/author-hands-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/author-hands-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/frame-medals-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/frame-medals-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/halloween-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/halloween-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/cal-1-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/cal-1-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/camp-net-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/camp-net-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/moghbazar-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/moghbazar-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/bazaar-drinks-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/bazaar-drinks-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/pen-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/pen-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/athletics-medal2-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/athletics-medal2-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/creative/img/cal-5-s.jpg" alt="" decoding="async"><img class="fg" data-src="/creative/img/cal-5-s.jpg" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/charity-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/charity-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/camp-pingpong-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/camp-pingpong-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/dear-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/dear-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/author-reading-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/author-reading-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/bazaar-popsicle-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/bazaar-popsicle-s.webp" alt="" decoding="async"></div>
-      <div class="sl pc"><img class="bg" data-src="/events/img/camp-tyres-b-s.webp" alt="" decoding="async"><img class="fg" data-src="/events/img/camp-tyres-b-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/pan-ribbon-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/padma-sketch.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/investiture-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/cal-2-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/pan-choir-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/tailored-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/puppet-audience-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/thirty-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/athletics-medal1-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/dec14-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/author-room-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/mug-pen-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/bazaar-sushi-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/kanchpur-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/camp-tyres-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/cal-4-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/pan-fashion-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/quake-red.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/falgun-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/bare-inner-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/puppet-stage-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/lalkhan-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/author-hands-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/frame-medals-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/halloween-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/cal-1-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/camp-net-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/moghbazar-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/bazaar-drinks-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/pen-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/athletics-medal2-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/creative/img/cal-5-s.jpg" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/charity-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/camp-pingpong-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/dear-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/author-reading-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/bazaar-popsicle-s.webp" alt="" decoding="async"></div>
+      <div class="sl"><img data-src="/events/img/camp-tyres-b-s.webp" alt="" decoding="async"></div>
     </div>
     <div class="shade" aria-hidden="true"></div>
     <span class="shp ring" aria-hidden="true"></span><span class="shp dots" aria-hidden="true"></span><span class="shp bar1" aria-hidden="true"></span><span class="shp tri" aria-hidden="true"></span><span class="shp sq" aria-hidden="true"></span>
@@ -952,16 +951,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   for(var i=0;i<sl.length;i++){var d=document.createElement('span');if(!i)d.className='on';pg.appendChild(d)}
   var ds=pg.children;
   function load(){if(loaded)return;loaded=true;r.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src')})}
+  function rnd(a,b){return (a+Math.random()*(b-a)).toFixed(1)}
   function show(i){
-    var prev=n;n=i;var s=sl[n];s.style.zIndex=++z;s.classList.remove('flip');void s.offsetWidth;s.classList.add('on','flip');
+    var prev=n;n=i;var s=sl[n];
+    s.style.zIndex=++z;s.style.setProperty('--r',rnd(-6,6)+'deg');s.style.setProperty('--x',rnd(-24,24)+'px');s.style.setProperty('--y',rnd(-16,16)+'px');
+    s.classList.remove('flip');void s.offsetWidth;s.dataset.t0=performance.now();s.classList.add('on','flip');
     ds[prev].className='';ds[n].className='on';
-    var old=sl[(n-2+sl.length)%sl.length];setTimeout(function(){if(old!==sl[n]&&old!==sl[(n-1+sl.length)%sl.length])old.classList.remove('on','flip')},300);
+    var old=sl[(n-5+sl.length)%sl.length];if(old!==s)old.classList.remove('on','flip');
   }
   // first slide visible right away
   sl[0].querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src')});
   sl[0].classList.add('on');sl[0].style.zIndex=1;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var FAST=170,HOLD=1500;
+  var FAST=210,HOLD=1600;
   function tick(){
     var nx=(n+1)%sl.length;show(nx);
     t=setTimeout(tick,(nx===0||nx===Math.floor(sl.length/2))?HOLD:FAST);

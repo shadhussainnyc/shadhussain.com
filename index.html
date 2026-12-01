@@ -963,7 +963,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   sl[0].querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src')});
   sl[0].classList.add('on');sl[0].style.zIndex=1;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var FAST=400,HOLD=400; // 150 BPM: one page per beat
+  var FAST=462,HOLD=462; // 130 BPM: one page per beat
   function tick(){
     var nx=(n+1)%sl.length;show(nx);
     t=setTimeout(tick,(nx===0||nx===Math.floor(sl.length/2))?HOLD:FAST);

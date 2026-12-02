@@ -53,9 +53,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .menu{position:fixed;inset:0;z-index:15;background:var(--black);color:var(--white);
   padding-top:calc(env(safe-area-inset-top,0px) + 96px);padding-left:var(--gutter-l);padding-right:var(--gutter-r);
-  display:flex;flex-direction:column;gap:6px}
+  display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding-bottom:32px}
 .menu[hidden]{display:none}
-.menu a{font-family:var(--head);font-size:clamp(44px,9vw,88px);line-height:1.15;text-transform:uppercase;color:var(--white);text-decoration:none;width:fit-content}
+.menu a{font-family:var(--head);font-size:clamp(40px,min(9vw,8.5vh),88px);line-height:1.15;text-transform:uppercase;color:var(--white);text-decoration:none;width:fit-content}
 .menu a:hover{color:var(--red)}
 .menu small{margin-top:24px;color:var(--grey-b);font-size:14px}
 
@@ -385,7 +385,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 @media (prefers-reduced-motion: reduce){.reel .shp,.reel-go i{animation:none}.reel .sl.flip,.reel .sl.flip::after{animation:none}}
 
-#work{scroll-margin-top:64px}
+#work,#journey,#contact{scroll-margin-top:64px}
 /* marquee */
 .marquee{background:var(--black);color:var(--white);padding-block:clamp(40px,6vw,72px);overflow:hidden}
 .marquee h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--white);
@@ -600,10 +600,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </header>
 <nav class="menu" id="menu" aria-label="Main" hidden>
-  <a href="#work">Work</a>
+  <a href="/events/">Events</a>
+  <a href="/creative/">Creative</a>
+  <a href="/communications/">Press</a>
   <a href="/photography/">Photography</a>
-  <a href="#journey">Journey</a>
-  <a href="#ai">How I use AI</a>
+  <a href="#journey">Resume</a>
+  <a href="/story/">About me</a>
   <a href="#contact">Contact</a>
 </nav>
 
@@ -927,6 +929,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   b.addEventListener('click',function(){set(m.hidden)});
   m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+  document.querySelector('.bar .name').addEventListener('click',function(e){e.preventDefault();set(false);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(location.hash)history.replaceState(null,'',location.pathname)});
 })();
 </script>
 

@@ -472,6 +472,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .org{font-family:var(--head);font-weight:400;margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1.1;text-transform:uppercase;margin-top:8px;text-wrap:balance}
 .role{font-size:15px;font-weight:600;line-height:1.4;margin-top:8px}
 .what{font-size:15px;line-height:1.55;color:var(--grey-b);margin:4px 0 0}
+.txt .news{align-self:flex-start;margin-top:14px;font-size:14px;font-weight:500;line-height:1.45;color:var(--white);text-decoration:none;border-bottom:1.5px solid var(--red);padding-bottom:2px;max-width:46ch;transform-origin:left center;transition:transform .4s}
+.txt .news small{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.txt .news:hover,.txt .news:focus-visible{transform:scale(1.08)}
+.txt .news i{font-style:normal;color:var(--red)}
+@media (prefers-reduced-motion: reduce){.txt .news{transition:none}}
 .stop::before{content:"";position:absolute;left:var(--lx);top:11px;bottom:-11px;width:4px;background:var(--alt)}
 .stop:last-child::before{display:none}
 .stop.flyfrom::before{display:none}
@@ -742,7 +747,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a class="cv-btn" href="/resume/Shad-Hussain-Resume.pdf" download="Shad-Hussain-Resume.pdf"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M6.5 10.5 12 16l5.5-5.5"/><path d="M5 20h14"/></svg></i><span><b>Download my resume</b><small>PDF, 2 pages</small></span></a>
       <ol class="route" reversed>
               <li class="flight" aria-hidden="true"><span class="pip"></span></li>
-              <li class="stop here" style="--i:1" aria-current="step"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">September 2026 – Present</p><h3 class="org">New York State Senate</h3><span class="role">Richard J. Roth Journalism Fellow</span><p class="what">Support legislative operations, event planning and constituent engagement.</p><span class="tag">I am here</span></div></li>
+              <li class="stop here" style="--i:1" aria-current="step"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">September 2026 – Present</p><h3 class="org">New York State Senate</h3><span class="role">Richard J. Roth Journalism Fellow</span><p class="what">Support legislative operations, event planning and constituent engagement.</p><a class="news" href="https://newscenter.baruch.cuny.edu/news/baruch-alumni-selected-for-legislative-fellowships-in-albany/#:~:text=Advancing%20Public%20Service%20Through%20Strategic%20Communications" target="_blank" rel="noopener"><small>In the news</small>Baruch College: “Baruch Alumni Selected for Legislative Fellowships in Albany”<i aria-hidden="true"> ↗</i></a><span class="tag">I am here</span></div></li>
               <li class="stop" style="--i:2"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">June 2025 – September 2026</p><h3 class="org">TransPerfect</h3><span class="role">Account Executive</span><p class="what">Coordinated tailored client events with internal event and creative teams.</p></div></li>
               <li class="stop" style="--i:3"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">December 2024 – June 2025</p><h3 class="org">Workforce1, Grant Associates</h3><span class="role">Account Manager</span><p class="what">Ran 9 job fairs, from scheduling and logistics to on-site operations.</p></div></li>
               <li class="stop flyfrom" style="--i:4"><span class="dot" aria-hidden="true"></span><div class="txt"><p class="when">June 2024 – December 2024</p><h3 class="org">Complete Home Care Services</h3><span class="role">Marketing Coordinator</span><p class="what">Led 8 healthcare outreach events, from logistics to promotional materials.</p></div></li>

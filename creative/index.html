@@ -216,6 +216,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#181818">
+<style>
+.xlink{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-top:clamp(28px,3.5vw,48px);padding:clamp(18px,2.2vw,26px) clamp(20px,2.6vw,32px);background:#FFC000;color:#0A0A0A;text-decoration:none;transition:transform .4s;transform-origin:left center}
+.xlink:hover,.xlink:focus-visible{transform:scale(1.02)}
+.xlink span{font-size:clamp(15px,1.3vw,18px);line-height:1.5;font-weight:500;max-width:60ch}
+.xlink b{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);line-height:1.1;white-space:nowrap}
+.xlink b i{font-style:normal;display:inline-block;animation:xnudge 2.6s ease-in-out infinite}
+@keyframes xnudge{0%,100%{transform:none}50%{transform:translateX(6px)}}
+.cslink{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:#F4F4F2;text-decoration:none;border-bottom:1.5px solid #FFC000;padding-bottom:2px;transition:transform .4s;transform-origin:left center}
+.cslink:hover,.cslink:focus-visible{transform:scale(1.08)}
+.cslink i{font-style:normal;color:#FFC000}
+@media (prefers-reduced-motion:reduce){.xlink,.cslink{transition:none}.xlink b i{animation:none}}
+</style>
 </head>
 <body>
 <header class="bar band"><div class="in">
@@ -228,26 +240,104 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <p class="eyebrow kick">Creative</p>
   <h1 id="t">Made by <em>hand</em></h1>
   <div class="lede">
-    <p>Concept, design and execution for two brands: Springdale International School and KSRM Steel. Every piece on this page started as my idea and was built by me, by hand, in Photoshop and Illustrator.</p>
+    <p>Concept, design and execution for two brands: KSRM Steel and Springdale International School. Every piece on this page started as my idea and was built by me, by hand, in Photoshop and Illustrator.</p>
     <div class="facts">
       <div><b>2</b><span>brands</span></div>
       <div><b>7</b><span>campaigns and systems</span></div>
       <div><b>29</b><span>pieces shown</span></div>
-      <ul class="chips"><li>Concept</li><li>Art direction</li><li>Layout</li><li>Photoshop</li><li>Illustrator</li></ul>
+      <ul class="chips"><li>Brand systems</li><li>Campaign design</li><li>Concept</li><li>Art direction</li><li>Layout</li><li>Photoshop</li><li>Illustrator</li></ul>
     </div>
   </div>
-  <nav class="jump" aria-label="Jump to a brand"><a href="#springdale">Springdale International School</a><a href="#ksrm">KSRM Steel</a></nav>
-  <a class="alt-link" href="/photography/"><span class="alt-strip" aria-hidden="true"><span class="tr"><img src="img/strip-1.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-2.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-3.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-4.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-5.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-6.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-7.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-8.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-9.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-10.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-1.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-2.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-3.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-4.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-5.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-6.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-7.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-8.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-9.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-10.jpg" alt="" loading="lazy" decoding="async"></span></span><div><small>Looking for my photography and art?</small><span>This page is my brand and design work. My own photography and art have a page of their own.</span></div><b>See it here <i>&rarr;</i></b></a>
+  <a class="xlink" href="/brand-campaigns/"><span>To see how these pieces worked together as campaigns, read the case studies.</span><b>Brand &amp; Campaigns <i>&rarr;</i></b></a>
+  <nav class="jump" aria-label="Jump to a brand"><a href="#ksrm">KSRM Steel</a><a href="#springdale">Springdale International School</a></nav>
 </div></section>
 
 <!-- 01 -->
+<section class="sec dark band" id="ksrm" aria-labelledby="s1"><div class="in">
+  <div class="chap"><h2>KSRM Steel</h2><p>One of Bangladesh's leading steel makers. Print, calendar and social work, from concept to final artwork.</p></div>
+  <div class="head rv">
+    <div class="t"><span class="num">01</span><h3 id="s1">Building the nation</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Put KSRM at the center of Bangladesh's biggest infrastructure projects and turn each project milestone into a brand moment.</p></div>
+      <div><h4>My approach</h4><p>One print system for every project. Each ad pairs the structure with KSRM's rebar, a single bold line of copy, and the "from the roots to the peak" tagline. For the Padma Bridge I used a hand-drawn pencil sketch to feel crafted rather than corporate.</p><a class="cslink" href="/brand-campaigns/#ksrm">Read the Building the Nation case study <i>&rarr;</i></a></div>
+    </div>
+  </div>
+  <figure class="fig feature rv"><div class="pad"><button class="zoom" data-src="img/padma-sketch.jpg" data-t="Future Bangladesh on the firmest foundation" data-d="Padma Bridge print ad, half page"><img src="img/padma-sketch.jpg" alt="KSRM half-page print ad: a colored-pencil sketch of the Padma Bridge with the line Future Bangladesh on the firmest foundation" width="1800" height="1434" loading="lazy"></button></div><figcaption><b>Padma Bridge</b><span>Press, half page</span></figcaption></figure>
+  <div class="grid g3 align-end">
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/kanchpur.jpg" data-t="Brave the wave on a firm foundation" data-d="Kanchpur-Meghna-Gumti 2nd Bridge print ad"><img src="img/kanchpur-s.jpg" alt="KSRM print ad with a pencil sketch of the Kanchpur-Meghna-Gumti 2nd Bridge" width="900" height="674" loading="lazy"></button></div><figcaption><b>Kanchpur-Meghna-Gumti Bridge</b><span>Press</span></figcaption></figure>
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/lalkhan.jpg" data-t="Lalkhan Bazar to Shah Amanat Airport Expressway" data-d="Bengali print ad, 5 column by 6 inch"><img src="img/lalkhan-s.jpg" alt="KSRM Bengali print ad showing the Chattogram elevated expressway to the airport" width="900" height="693" loading="lazy"></button></div><figcaption><b>Chattogram Airport Expressway</b><span>Press, 5 col x 6 in</span></figcaption></figure>
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/moghbazar.jpg" data-t="Moghbazar-Mouchak Flyover" data-d="Bengali print ad, 8 column by 5 inch"><img src="img/moghbazar-s.jpg" alt="KSRM Bengali print ad showing the Moghbazar-Mouchak flyover from below" width="900" height="367" loading="lazy"></button></div><figcaption><b>Moghbazar-Mouchak Flyover</b><span>Press, 8 col x 5 in</span></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 02 -->
+<section class="sec band" aria-labelledby="s2"><div class="in">
+  <div class="head rv">
+    <div class="t"><span class="num">02</span><h3 id="s2">The 2019 calendar</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>A wall calendar engineers and dealers keep on the wall all year.</p></div>
+      <div><h4>My approach</h4><p>Each month features a landmark of steel engineering from around the world, from Shanghai Tower to the Karnaphuli Tunnel. A short story explains the engineering, and a rebar strip runs along the foot of every page.</p><a class="cslink" href="/brand-campaigns/#ksrm">Read the Building the Nation case study <i>&rarr;</i></a></div>
+    </div>
+  </div>
+  <div class="flip rv" id="flip" aria-roledescription="carousel" aria-label="KSRM 2019 calendar spreads">
+    <div class="stage" id="stage"></div>
+    <div class="ctrl">
+      <div class="lab" aria-live="polite"><span id="flipLab">January and February</span><small id="flipNum">Spread 1 of 5</small></div>
+      <div class="btns">
+        <div class="dots" id="dots"></div>
+        <button class="rb" id="prev" aria-label="Previous spread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rb" id="next" aria-label="Next spread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 03 -->
+<section class="sec dark band" aria-labelledby="s3"><div class="in">
+  <div class="head rv">
+    <div class="t"><span class="num">03</span><h3 id="s3">Advertorials and magazine</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Reach engineers and home builders with substance, not slogans.</p></div>
+      <div><h4>My approach</h4><p>Expert-led advertorials, such as earthquake safety advice from a BUET professor, built in two colorways for different papers. Magazine pages speak straight to engineers.</p><a class="cslink" href="/brand-campaigns/#ksrm">Read the Building the Nation case study <i>&rarr;</i></a></div>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="seg" role="group" aria-label="Choose a colorway"><button type="button" id="cwG" aria-pressed="true">Grey</button><button type="button" id="cwR" aria-pressed="false">Red</button></div>
+    <figure class="fig feature"><div class="swap" id="swap">
+      <button class="zoom" data-src="img/quake-grey.jpg" data-t="Your home needs to survive earthquakes" data-d="Advertorial, grey colorway, 5 inch by 8 column"><img src="img/quake-grey.jpg" alt="KSRM advertorial on earthquake-safe homes with a retired BUET professor, grey colorway" width="1800" height="758" loading="lazy"></button>
+      <div class="alt"><button class="zoom" data-src="img/quake-red.jpg" data-t="Your home needs to survive earthquakes" data-d="Advertorial, red colorway, 5 inch by 8 column"><img src="img/quake-red.jpg" alt="The same advertorial in KSRM red" width="1800" height="758" loading="lazy"></button></div>
+    </div><figcaption><b>Earthquake safety advertorial</b><span>Press, 5 in x 8 col, two colorways</span></figcaption></figure>
+  </div>
+  <div class="grid g2">
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/bare-inner.jpg" data-t="The bare inner, you know the most" data-d="Magazine ad for engineers, 5.2 by 8 inch"><img src="img/bare-inner-s.jpg" alt="KSRM magazine ad with an architectural model over blueprints, headed The bare inner" width="593" height="900" loading="lazy"></button></div><figcaption><b>The bare inner</b><span>Magazine, 5.2 x 8 in</span></figcaption></figure>
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/tailored.jpg" data-t="Tailored toughness" data-d="Magazine ad for 50 mm customizable steel"><img src="img/tailored-s.jpg" alt="KSRM magazine ad with a glowing 50 mm rebar inside rings of light, headed Tailored toughness" width="695" height="900" loading="lazy"></button></div><figcaption><b>Tailored toughness</b><span>Magazine</span></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 04 -->
+<section class="sec band" aria-labelledby="s4"><div class="in">
+  <div class="head rv">
+    <div class="t"><span class="num">04</span><h3 id="s4">Moments</h3></div>
+    <div class="brief">
+      <div><h4>The brief</h4><p>Keep the brand part of national conversations on social media.</p></div>
+      <div><h4>My approach</h4><p>Fast, single-idea posts. For the U19 World Cup win, a cricket bat filled with the team's celebration.</p><a class="cslink" href="/brand-campaigns/#ksrm">Read the Building the Nation case study <i>&rarr;</i></a></div>
+    </div>
+  </div>
+  <div class="grid g3 align-end">
+    <figure class="fig rv"><button class="zoom" data-src="img/cricket.jpg" data-t="World champions" data-d="Social post for Bangladesh's U19 Cricket World Cup win"><img src="img/cricket-s.jpg" alt="KSRM social post: a cricket bat filled with the celebrating Bangladesh U19 team" width="900" height="900" loading="lazy"></button><figcaption><b>U19 World Cup win</b><span>Social</span></figcaption></figure>
+    <figure class="fig rv"><button class="zoom" data-src="img/dec14.jpg" data-t="Martyred Intellectuals Day" data-d="Social post, 14 December"><img src="img/dec14-s.jpg" alt="KSRM social post: a bullet-scarred concrete wall with exposed rebar still standing" width="900" height="900" loading="lazy"></button><figcaption><b>Martyred Intellectuals Day</b><span>Social</span></figcaption></figure>
+    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/thirty.jpg" data-t="30 years of unyielding strength" data-d="Anniversary print ad"><img src="img/thirty-s.jpg" alt="KSRM anniversary ad: towers built from giant rebar rising into the clouds" width="818" height="634" loading="lazy"></button></div><figcaption><b>30 years</b><span>Press</span></figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 05 -->
 <section class="sec dark band" id="springdale" aria-labelledby="s5"><div class="in">
   <div class="chap"><h2>Springdale International School</h2><p>An IB World School in Dhaka. Campaign, social and brand work, from concept to final artwork.</p></div>
   <div class="head rv">
-    <div class="t"><span class="num">01</span><h3 id="s5">After-School Programs campaign</h3></div>
+    <div class="t"><span class="num">05</span><h3 id="s5">After-School Programs campaign</h3></div>
     <div class="brief">
       <div><h4>The brief</h4><p>Fill enrolment for basketball, swimming, archery and table tennis.</p></div>
-      <div><h4>My approach</h4><p>One template every program shares: the same frame, type, badge placement and call to action, so the series reads as one campaign. The real action photo stays the hero.</p></div>
+      <div><h4>My approach</h4><p>One template every program shares: the same frame, type, badge placement and call to action, so the series reads as one campaign. The real action photo stays the hero.</p><a class="cslink" href="/brand-campaigns/#springdale">Read the One Brand, Every Touchpoint case study <i>&rarr;</i></a></div>
     </div>
   </div>
   <div class="grid g4">
@@ -272,13 +362,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </div></section>
 
-<!-- 02 -->
+<!-- 06 -->
 <section class="sec band" aria-labelledby="s6"><div class="in">
   <div class="head rv">
-    <div class="t"><span class="num">02</span><h3 id="s6">Social frame system</h3></div>
+    <div class="t"><span class="num">06</span><h3 id="s6">Social frame system</h3></div>
     <div class="brief">
       <div><h4>The brief</h4><p>Give the school's everyday posts a look people recognize at a glance.</p></div>
-      <div><h4>My approach</h4><p>A playful honey-drip frame drawn from the bee logo, used across events from UN Day to the school musical.</p></div>
+      <div><h4>My approach</h4><p>A playful honey-drip frame drawn from the bee logo, used across events from UN Day to the school musical.</p><a class="cslink" href="/brand-campaigns/#springdale">Read the One Brand, Every Touchpoint case study <i>&rarr;</i></a></div>
     </div>
   </div>
   <div class="mosaic">
@@ -290,13 +380,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </div></section>
 
-<!-- 03 -->
+<!-- 07 -->
 <section class="sec dark band" aria-labelledby="s7"><div class="in">
   <div class="head rv">
-    <div class="t"><span class="num">03</span><h3 id="s7">Brand in the hand</h3></div>
+    <div class="t"><span class="num">07</span><h3 id="s7">Brand in the hand</h3></div>
     <div class="brief">
       <div><h4>The brief</h4><p>Carry the identity onto physical items.</p></div>
-      <div><h4>My approach</h4><p>Applied the logo to mugs and pens, then shot them on campus.</p></div>
+      <div><h4>My approach</h4><p>Applied the logo to mugs and pens, then shot them on campus.</p><a class="cslink" href="/brand-campaigns/#springdale">Read the One Brand, Every Touchpoint case study <i>&rarr;</i></a></div>
     </div>
   </div>
   <div class="grid g3">
@@ -306,83 +396,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </div></section>
 
-<!-- 04 -->
-<section class="sec band" id="ksrm" aria-labelledby="s1"><div class="in">
-  <div class="chap"><h2>KSRM Steel</h2><p>One of Bangladesh's leading steel makers. Print, calendar and social work, from concept to final artwork.</p></div>
-  <div class="head rv">
-    <div class="t"><span class="num">04</span><h3 id="s1">Building the nation</h3></div>
-    <div class="brief">
-      <div><h4>The brief</h4><p>Put KSRM at the center of Bangladesh's biggest infrastructure projects and turn each project milestone into a brand moment.</p></div>
-      <div><h4>My approach</h4><p>One print system for every project. Each ad pairs the structure with KSRM's rebar, a single bold line of copy, and the "from the roots to the peak" tagline. For the Padma Bridge I used a hand-drawn pencil sketch to feel crafted rather than corporate.</p></div>
-    </div>
-  </div>
-  <figure class="fig feature rv"><div class="pad"><button class="zoom" data-src="img/padma-sketch.jpg" data-t="Future Bangladesh on the firmest foundation" data-d="Padma Bridge print ad, half page"><img src="img/padma-sketch.jpg" alt="KSRM half-page print ad: a colored-pencil sketch of the Padma Bridge with the line Future Bangladesh on the firmest foundation" width="1800" height="1434" loading="lazy"></button></div><figcaption><b>Padma Bridge</b><span>Press, half page</span></figcaption></figure>
-  <div class="grid g3 align-end">
-    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/kanchpur.jpg" data-t="Brave the wave on a firm foundation" data-d="Kanchpur-Meghna-Gumti 2nd Bridge print ad"><img src="img/kanchpur-s.jpg" alt="KSRM print ad with a pencil sketch of the Kanchpur-Meghna-Gumti 2nd Bridge" width="900" height="674" loading="lazy"></button></div><figcaption><b>Kanchpur-Meghna-Gumti Bridge</b><span>Press</span></figcaption></figure>
-    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/lalkhan.jpg" data-t="Lalkhan Bazar to Shah Amanat Airport Expressway" data-d="Bengali print ad, 5 column by 6 inch"><img src="img/lalkhan-s.jpg" alt="KSRM Bengali print ad showing the Chattogram elevated expressway to the airport" width="900" height="693" loading="lazy"></button></div><figcaption><b>Chattogram Airport Expressway</b><span>Press, 5 col x 6 in</span></figcaption></figure>
-    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/moghbazar.jpg" data-t="Moghbazar-Mouchak Flyover" data-d="Bengali print ad, 8 column by 5 inch"><img src="img/moghbazar-s.jpg" alt="KSRM Bengali print ad showing the Moghbazar-Mouchak flyover from below" width="900" height="367" loading="lazy"></button></div><figcaption><b>Moghbazar-Mouchak Flyover</b><span>Press, 8 col x 5 in</span></figcaption></figure>
-  </div>
-</div></section>
-
-<!-- 05 -->
-<section class="sec dark band" aria-labelledby="s2"><div class="in">
-  <div class="head rv">
-    <div class="t"><span class="num">05</span><h3 id="s2">The 2019 calendar</h3></div>
-    <div class="brief">
-      <div><h4>The brief</h4><p>A wall calendar engineers and dealers keep on the wall all year.</p></div>
-      <div><h4>My approach</h4><p>Each month features a landmark of steel engineering from around the world, from Shanghai Tower to the Karnaphuli Tunnel. A short story explains the engineering, and a rebar strip runs along the foot of every page.</p></div>
-    </div>
-  </div>
-  <div class="flip rv" id="flip" aria-roledescription="carousel" aria-label="KSRM 2019 calendar spreads">
-    <div class="stage" id="stage"></div>
-    <div class="ctrl">
-      <div class="lab" aria-live="polite"><span id="flipLab">January and February</span><small id="flipNum">Spread 1 of 5</small></div>
-      <div class="btns">
-        <div class="dots" id="dots"></div>
-        <button class="rb" id="prev" aria-label="Previous spread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="rb" id="next" aria-label="Next spread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<!-- 06 -->
-<section class="sec band" aria-labelledby="s3"><div class="in">
-  <div class="head rv">
-    <div class="t"><span class="num">06</span><h3 id="s3">Advertorials and magazine</h3></div>
-    <div class="brief">
-      <div><h4>The brief</h4><p>Reach engineers and home builders with substance, not slogans.</p></div>
-      <div><h4>My approach</h4><p>Expert-led advertorials, such as earthquake safety advice from a BUET professor, built in two colorways for different papers. Magazine pages speak straight to engineers.</p></div>
-    </div>
-  </div>
-  <div class="rv">
-    <div class="seg" role="group" aria-label="Choose a colorway"><button type="button" id="cwG" aria-pressed="true">Grey</button><button type="button" id="cwR" aria-pressed="false">Red</button></div>
-    <figure class="fig feature"><div class="swap" id="swap">
-      <button class="zoom" data-src="img/quake-grey.jpg" data-t="Your home needs to survive earthquakes" data-d="Advertorial, grey colorway, 5 inch by 8 column"><img src="img/quake-grey.jpg" alt="KSRM advertorial on earthquake-safe homes with a retired BUET professor, grey colorway" width="1800" height="758" loading="lazy"></button>
-      <div class="alt"><button class="zoom" data-src="img/quake-red.jpg" data-t="Your home needs to survive earthquakes" data-d="Advertorial, red colorway, 5 inch by 8 column"><img src="img/quake-red.jpg" alt="The same advertorial in KSRM red" width="1800" height="758" loading="lazy"></button></div>
-    </div><figcaption><b>Earthquake safety advertorial</b><span>Press, 5 in x 8 col, two colorways</span></figcaption></figure>
-  </div>
-  <div class="grid g2">
-    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/bare-inner.jpg" data-t="The bare inner, you know the most" data-d="Magazine ad for engineers, 5.2 by 8 inch"><img src="img/bare-inner-s.jpg" alt="KSRM magazine ad with an architectural model over blueprints, headed The bare inner" width="593" height="900" loading="lazy"></button></div><figcaption><b>The bare inner</b><span>Magazine, 5.2 x 8 in</span></figcaption></figure>
-    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/tailored.jpg" data-t="Tailored toughness" data-d="Magazine ad for 50 mm customizable steel"><img src="img/tailored-s.jpg" alt="KSRM magazine ad with a glowing 50 mm rebar inside rings of light, headed Tailored toughness" width="695" height="900" loading="lazy"></button></div><figcaption><b>Tailored toughness</b><span>Magazine</span></figcaption></figure>
-  </div>
-</div></section>
-
-<!-- 07 -->
-<section class="sec dark band" aria-labelledby="s4"><div class="in">
-  <div class="head rv">
-    <div class="t"><span class="num">07</span><h3 id="s4">Moments</h3></div>
-    <div class="brief">
-      <div><h4>The brief</h4><p>Keep the brand part of national conversations on social media.</p></div>
-      <div><h4>My approach</h4><p>Fast, single-idea posts. For the U19 World Cup win, a cricket bat filled with the team's celebration.</p></div>
-    </div>
-  </div>
-  <div class="grid g3 align-end">
-    <figure class="fig rv"><button class="zoom" data-src="img/cricket.jpg" data-t="World champions" data-d="Social post for Bangladesh's U19 Cricket World Cup win"><img src="img/cricket-s.jpg" alt="KSRM social post: a cricket bat filled with the celebrating Bangladesh U19 team" width="900" height="900" loading="lazy"></button><figcaption><b>U19 World Cup win</b><span>Social</span></figcaption></figure>
-    <figure class="fig rv"><button class="zoom" data-src="img/dec14.jpg" data-t="Martyred Intellectuals Day" data-d="Social post, 14 December"><img src="img/dec14-s.jpg" alt="KSRM social post: a bullet-scarred concrete wall with exposed rebar still standing" width="900" height="900" loading="lazy"></button><figcaption><b>Martyred Intellectuals Day</b><span>Social</span></figcaption></figure>
-    <figure class="fig rv"><div class="pad"><button class="zoom" data-src="img/thirty.jpg" data-t="30 years of unyielding strength" data-d="Anniversary print ad"><img src="img/thirty-s.jpg" alt="KSRM anniversary ad: towers built from giant rebar rising into the clouds" width="818" height="634" loading="lazy"></button></div><figcaption><b>30 years</b><span>Press</span></figcaption></figure>
-  </div>
-</div></section>
+<section class="sec band" aria-label="Photography"><div class="in" style="margin-top:-24px"><a class="alt-link" href="/photography/"><span class="alt-strip" aria-hidden="true"><span class="tr"><img src="img/strip-1.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-2.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-3.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-4.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-5.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-6.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-7.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-8.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-9.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-10.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-1.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-2.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-3.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-4.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-5.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-6.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-7.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-8.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-9.jpg" alt="" loading="lazy" decoding="async"><img src="img/strip-10.jpg" alt="" loading="lazy" decoding="async"></span></span><div><small>Looking for my photography and art?</small><span>This page is my brand and design work. My own photography and art have a page of their own.</span></div><b>See it here <i>&rarr;</i></b></a></div></section>
 
 <section class="contact" id="contact" aria-labelledby="contacth">
   <div class="contact-in">
@@ -399,7 +413,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 </main>
 <style>.foot-nav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid #262626}.foot-nav a{color:#F4F4F2;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.06em;display:inline-block;transition:transform .4s,color .2s;transform-origin:left center}.foot-nav a:hover,.foot-nav a:focus-visible{transform:scale(1.08);color:#FFC000}</style>
-<footer class="foot"><div class="foot-in"><nav class="foot-nav" aria-label="Site"><a href="/">Home</a><a href="/events/">Events</a><a href="/communications/">Communications</a><a href="/creative/">Creative</a><a href="/photography/">Photography</a><a href="/story/">My story</a></nav><span>&copy; 2026 Shad Hussain</span><span>Events, Communications and Creative Production. New York.</span></div></footer>
+<footer class="foot"><div class="foot-in"><nav class="foot-nav" aria-label="Site"><a href="/">Home</a><a href="/brand-campaigns/">Brand &amp; Campaigns</a><a href="/communications/">Communications</a><a href="/creative/">Creative</a><a href="/events/">Events</a><a href="/photography/">Photography</a><a href="/story/">My story</a></nav><span>&copy; 2026 Shad Hussain</span><span>Brand Strategy, Campaigns and Public Communications. New York.</span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-screen view">
   <button class="rb x" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>

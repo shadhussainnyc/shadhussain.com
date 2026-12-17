@@ -333,6 +333,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gap.w{background:var(--alt)}
 .gap.b{background:var(--black)}
 
+/* cue: points visitors to the cards below */
+.cue{display:flex;align-items:flex-end;justify-content:flex-start;gap:24px clamp(32px,5vw,72px);background:var(--alt);color:var(--white);text-decoration:none;padding:clamp(56px,8vw,112px) max(var(--gutter-r),calc((100% - 1280px)/2)) 0 max(var(--gutter-l),calc((100% - 1280px)/2))}
+.cue-txt{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(40px,6vw,96px);max-width:21ch;text-wrap:balance;transform-origin:left center;transition:transform .4s}
+.cue-txt em{font-style:normal;color:var(--red)}
+.cue:hover .cue-txt,.cue:focus-visible .cue-txt{transform:scale(1.03)}
+.cue-go{display:inline-grid;vertical-align:-.08em;margin-left:.2em;place-items:center;width:.85em;aspect-ratio:1;border-radius:50%;background:var(--red);color:#0A0A0A;animation:reelthrob 2.6s ease-in-out infinite}
+.cue-go svg{width:42%;height:42%;animation:cuebob 2.6s ease-in-out infinite}
+@keyframes cuebob{0%,100%{transform:none}50%{transform:translateY(5px)}}
+
+@media (prefers-reduced-motion:reduce){.cue-go,.cue-go svg{animation:none}.cue-txt{transition:none}}
 /* showreel: full-bleed photos dropping onto a pile, linking to the pillars */
 .reel{position:relative;display:block;height:clamp(460px,78vh,820px);--rh:clamp(460px,78vh,820px);overflow:hidden;color:var(--white);text-decoration:none;isolation:isolate;
   background:radial-gradient(ellipse at 72% 45%,#3a3320 0%,#1c1c1c 45%,#121212 100%)}
@@ -667,56 +677,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
   </section>
 
-  <a class="reel" href="#work" aria-label="Click here to see my body of work across brand campaigns, press, events and creative">
-    <div class="reel-sl" aria-hidden="true">
-      <div class="sl"><img data-src="/events/img/ksrm-arch-stage-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/padma-sketch.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/pan-ribbon-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-g22-clubhouse-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/cal-2-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/investiture-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-arch-gate-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/tailored-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/pan-choir-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-g23-foursome-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/thirty-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/puppet-audience-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-arch-photowall-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/dec14-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/athletics-medal1-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-g22-flags-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/kanchpur-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/author-room-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-arch-exhibit-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/cal-4-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/bazaar-sushi-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-g25-swing-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/quake-red.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/camp-tyres-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-arch-sign-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/bare-inner-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/pan-fashion-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-g23-sign-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/lalkhan-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/falgun-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-arch-winner-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/frame-medals-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/puppet-stage-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-g22-trophies-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/cal-1-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/halloween-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-g23-stairs-s.webp" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/creative/img/moghbazar-s.jpg" alt="" decoding="async"></div>
-      <div class="sl"><img data-src="/events/img/ksrm-g25-closing-s.webp" alt="" decoding="async"></div>
-    </div>
-    <div class="shade" aria-hidden="true"></div>
-    <span class="shp ring" aria-hidden="true"></span><span class="shp dots" aria-hidden="true"></span><span class="shp bar1" aria-hidden="true"></span><span class="shp tri" aria-hidden="true"></span><span class="shp sq" aria-hidden="true"></span>
-    <div class="reel-txt">
-      <small>Brand, press, events and creative</small>
-      <p>Click here to see <em>my body of work</em> across brand campaigns, press, events and creative.</p>
-      <span class="reel-go">See the work <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></i></span>
-    </div>
-    <div class="reel-pg" aria-hidden="true"></div>
+  <a class="cue" href="#work" aria-label="Click a card below to see my body of work">
+    <p class="cue-txt">Click a card below to see <em>my body of work.</em> <span class="cue-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></p>
   </a>
 
   <section class="pillars" id="work" aria-labelledby="whatido">

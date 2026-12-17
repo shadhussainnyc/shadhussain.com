@@ -93,7 +93,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 
 /* AI workflow: coded motion-graphics explainer */
-.ai{--edge:max(var(--gutter-l),calc((100% - 1280px) / 2));background:var(--black);color:var(--white);padding-block:clamp(64px,9vw,120px)}
+.ai{--edge:max(var(--gutter-l),calc((100% - 1280px) / 2));background:var(--alt);color:var(--white);padding-block:clamp(64px,9vw,120px)}
 .ai-in{max-width:none}
 .ai>.ai-in>h2,.ai-nav{padding-inline:var(--edge)}
 /* heading band: equal space above and below the title, shorter than before */
@@ -518,7 +518,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stop .tag{order:-1;line-height:22px;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 @keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(2.2);opacity:0}}
 /* story: separate white block linking to the essay page */
-.story{background:var(--alt);color:var(--white);padding-block:clamp(72px,10vw,140px);padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.story{background:var(--black);color:var(--white);padding-block:clamp(72px,10vw,140px);padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
 .story-in{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
 .story h2{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0}
 .story p{margin:0;font-size:clamp(22px,2.6vw,36px);line-height:1.35;font-weight:500;max-width:30ch;text-wrap:balance}
@@ -744,30 +744,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
   </section>
 
-  <section class="story" id="story" aria-labelledby="storyh">
-    <div class="story-in">
-      <div class="story-top">
-      <div class="story-txt">
-      <h2 id="storyh">My story</h2>
-      <p>A personal essay about where I come from, what I have learned and <em>where I am headed.</em></p>
-      <div class="story-links"><a href="/story/">Read my story in my own words</a><a href="https://newscenter.baruch.cuny.edu/news/baruch-alumni-selected-for-legislative-fellowships-in-albany/#:~:text=Advancing%20Public%20Service%20Through%20Strategic%20Communications" target="_blank" rel="noopener" aria-label="Read what the press says about me: Baruch College news article, opens in a new tab">Read what the press says about me</a></div>
-      </div>
-      <a class="story-pic" href="/story/" aria-label="Read my story in my own words"><figure><img src="/story-portrait-1100.jpg" srcset="/story-portrait-700.jpg 700w, /story-portrait-1100.jpg 1100w, /story-portrait-1500.jpg 1500w" sizes="(min-width: 820px) 34vw, 88vw" width="1100" height="1373" loading="lazy" decoding="async" alt="Self-portrait of Shad Hussain, hands pressed together covering one eye, wearing rings, gold chains and a watch"><figcaption>Self-portrait</figcaption></figure></a>
-      </div>
-    <div class="facts" id="facts">
-      <h2>Quick facts</h2>
-      <div class="qa">
-        <div><h3>Who is Shad Hussain?</h3><p>A brand strategist and communications professional in New York with more than ten years of experience in brand management, campaigns, media relations, events and creative production.</p></div>
-        <div><h3>What does he do now?</h3><p>Since September 2026 he has served as a Richard J. Roth Journalism Fellow in the New York State Senate Graduate Fellowship Program, in the office of Senator James Sanders Jr. in Albany.</p></div>
-        <div><h3>What has he worked on?</h3><p>At KSRM Steel he worked on national brand campaigns, media relations and activations under a $2M annual marketing budget. At Springdale International School he built the brand system and led a team of 8. In New York he has worked in healthcare marketing, workforce development (Workforce1) and client accounts (TransPerfect).</p></div>
-        <div><h3>Where did he study?</h3><p>Master of Science in Marketing (International Business) at Baruch College, CUNY (2026). Master of Public Policy and Leadership and BBA in Marketing at East Delta University, Bangladesh.</p></div>
-        <div><h3>What tools and languages?</h3><p>Photoshop, Illustrator, Premiere Pro and Lightroom, all by hand, plus Canva, Salesforce CRM, Google Workspace and WordPress. Fluent in English and Bengali, professional in Hindi and Urdu.</p></div>
-        <div><h3>How do I reach him?</h3><p>Email <a href="mailto:shadhussainnyc@gmail.com">shadhussainnyc@gmail.com</a> or connect on <a href="https://www.linkedin.com/in/hussainshad013/" target="_blank" rel="noopener">LinkedIn</a>.</p></div>
-      </div>
-    </div>
-    </div>
-  </section>
-
 <section class="ai" id="ai" aria-labelledby="aih">
     <div class="ai-in">
       <h2 id="aih">How I use <em>AI</em> responsibly</h2>
@@ -840,6 +816,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </ol>
         <button type="button" class="pp" aria-label="Pause animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></button>
       </div>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="storyh">
+    <div class="story-in">
+      <div class="story-top">
+      <div class="story-txt">
+      <h2 id="storyh">My story</h2>
+      <p>A personal essay about where I come from, what I have learned and <em>where I am headed.</em></p>
+      <div class="story-links"><a href="/story/">Read my story in my own words</a><a href="https://newscenter.baruch.cuny.edu/news/baruch-alumni-selected-for-legislative-fellowships-in-albany/#:~:text=Advancing%20Public%20Service%20Through%20Strategic%20Communications" target="_blank" rel="noopener" aria-label="Read what the press says about me: Baruch College news article, opens in a new tab">Read what the press says about me</a></div>
+      </div>
+      <a class="story-pic" href="/story/" aria-label="Read my story in my own words"><figure><img src="/story-portrait-1100.jpg" srcset="/story-portrait-700.jpg 700w, /story-portrait-1100.jpg 1100w, /story-portrait-1500.jpg 1500w" sizes="(min-width: 820px) 34vw, 88vw" width="1100" height="1373" loading="lazy" decoding="async" alt="Self-portrait of Shad Hussain, hands pressed together covering one eye, wearing rings, gold chains and a watch"><figcaption>Self-portrait</figcaption></figure></a>
+      </div>
+    <div class="facts" id="facts">
+      <h2>Quick facts</h2>
+      <div class="qa">
+        <div><h3>Who is Shad Hussain?</h3><p>A brand strategist and communications professional in New York with more than ten years of experience in brand management, campaigns, media relations, events and creative production.</p></div>
+        <div><h3>What does he do now?</h3><p>Since September 2026 he has served as a Richard J. Roth Journalism Fellow in the New York State Senate Graduate Fellowship Program, in the office of Senator James Sanders Jr. in Albany.</p></div>
+        <div><h3>What has he worked on?</h3><p>At KSRM Steel he worked on national brand campaigns, media relations and activations under a $2M annual marketing budget. At Springdale International School he built the brand system and led a team of 8. In New York he has worked in healthcare marketing, workforce development (Workforce1) and client accounts (TransPerfect).</p></div>
+        <div><h3>Where did he study?</h3><p>Master of Science in Marketing (International Business) at Baruch College, CUNY (2026). Master of Public Policy and Leadership and BBA in Marketing at East Delta University, Bangladesh.</p></div>
+        <div><h3>What tools and languages?</h3><p>Photoshop, Illustrator, Premiere Pro and Lightroom, all by hand, plus Canva, Salesforce CRM, Google Workspace and WordPress. Fluent in English and Bengali, professional in Hindi and Urdu.</p></div>
+        <div><h3>How do I reach him?</h3><p>Email <a href="mailto:shadhussainnyc@gmail.com">shadhussainnyc@gmail.com</a> or connect on <a href="https://www.linkedin.com/in/hussainshad013/" target="_blank" rel="noopener">LinkedIn</a>.</p></div>
+      </div>
+    </div>
     </div>
   </section>
 

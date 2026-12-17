@@ -334,6 +334,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gap.b{background:var(--black)}
 
 /* cue: points visitors to the cards below */
+.cue+.pillars{padding-top:clamp(40px,5vw,72px)}
 .cue{display:flex;align-items:flex-end;justify-content:flex-start;gap:24px clamp(32px,5vw,72px);background:var(--alt);color:var(--white);text-decoration:none;padding:clamp(56px,8vw,112px) max(var(--gutter-r),calc((100% - 1280px)/2)) 0 max(var(--gutter-l),calc((100% - 1280px)/2))}
 .cue-txt{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(40px,6vw,96px);max-width:24ch;text-wrap:balance;transform-origin:left center;transition:transform .4s}
 .cue-txt em{font-style:normal;color:var(--red)}
@@ -683,7 +684,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <section class="pillars" id="work" aria-labelledby="whatido">
     <div class="pillars-in">
-      <h2 id="whatido">My best work</h2>
+      <h2 id="whatido" class="sr">My best work</h2>
       <ul class="cards">
         <li><a class="card" href="/brand-campaigns/#ksrm">
           <div class="ph collage" role="img" aria-label="KSRM Steel print ads and branded activations from the Building the Nation campaign, in a collage"><div class="ps"><img loading="lazy" src="/creative/img/padma-sketch.jpg" alt="" decoding="async"></div><div class="ps"><img loading="lazy" src="/events/img/ksrm-arch-gate-s.webp" alt="" decoding="async"></div><div class="ps"><img loading="lazy" src="/creative/img/kanchpur-s.jpg" alt="" decoding="async"></div><div class="ps"><img loading="lazy" src="/events/img/ksrm-g22-gate-s.webp" alt="" decoding="async"></div><div class="ps"><img loading="lazy" src="/creative/img/moghbazar-s.jpg" alt="" decoding="async"></div><div class="ps"><img loading="lazy" src="/events/img/ksrm-arch-stage-s.webp" alt="" decoding="async"></div><div class="ps"><img loading="lazy" src="/creative/img/quake-red.jpg" alt="" decoding="async"></div></div>

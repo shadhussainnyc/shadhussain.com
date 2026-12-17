@@ -335,7 +335,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* cue: points visitors to the cards below */
 .cue{display:flex;align-items:flex-end;justify-content:flex-start;gap:24px clamp(32px,5vw,72px);background:var(--alt);color:var(--white);text-decoration:none;padding:clamp(56px,8vw,112px) max(var(--gutter-r),calc((100% - 1280px)/2)) 0 max(var(--gutter-l),calc((100% - 1280px)/2))}
-.cue-txt{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(40px,6vw,96px);max-width:21ch;text-wrap:balance;transform-origin:left center;transition:transform .4s}
+.cue-txt{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.05;font-size:clamp(40px,6vw,96px);max-width:24ch;text-wrap:balance;transform-origin:left center;transition:transform .4s}
 .cue-txt em{font-style:normal;color:var(--red)}
 .cue:hover .cue-txt,.cue:focus-visible .cue-txt{transform:scale(1.03)}
 .cue-go{display:inline-grid;vertical-align:-.08em;margin-left:.2em;place-items:center;width:.85em;aspect-ratio:1;border-radius:50%;background:var(--red);color:#0A0A0A;animation:reelthrob 2.6s ease-in-out infinite}
@@ -677,8 +677,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
   </section>
 
-  <a class="cue" href="#work" aria-label="Click a card below to see my body of work">
-    <p class="cue-txt">Click a card below to see <em>my body of work.</em> <span class="cue-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></p>
+  <a class="cue" href="#work" aria-label="Click on one of the cards below to see my body of work">
+    <p class="cue-txt">Click on one of the cards below to see <em>my body of work.</em></p>
   </a>
 
   <section class="pillars" id="work" aria-labelledby="whatido">

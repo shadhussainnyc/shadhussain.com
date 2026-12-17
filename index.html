@@ -625,6 +625,44 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .mg-cr .focus{border-color:var(--red)}
 }
 
+
+/* ===== AI section v3 (2026-12-17): campaign process rail + craft edit panel ===== */
+.ai-sub{margin:calc(clamp(40px,5vw,72px) * -1 + 4px) 0 0;padding:0 var(--edge) clamp(32px,4vw,56px);color:var(--grey-b);font-size:clamp(15px,1.3vw,19px);max-width:none}
+.rail{position:absolute;z-index:4;left:max(var(--edge),88px);right:max(var(--edge),88px);top:clamp(18px,2.6vw,34px);display:flex;justify-content:space-between;list-style:none;margin:0;padding:0 0 14px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6a6a6a}
+.rail::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#2c2c2c}
+.rail li{position:relative;transition:color .4s}
+.rail li::after{content:"";position:absolute;left:50%;bottom:-18px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#121212;border:2px solid #3a3a3a;transition:border-color .4s,background .4s}
+.rail li.done{color:var(--white)}.rail li.done::after{border-color:var(--white);background:var(--white)}
+.rail li.cur{color:var(--red)}.rail li.cur::after{border-color:var(--red)}
+.rail-dot{position:absolute;bottom:-6px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(255,192,0,.18);transition:left .7s cubic-bezier(.6,0,.2,1)}
+.stage .scene{padding-top:calc(clamp(28px,4vw,64px) + 56px)}
+.scene.craft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.scene.craft h3{font-size:clamp(40px,5.2vw,84px)}
+.edit{position:relative;width:min(100%,460px);display:grid;grid-template-columns:1.15fr 1fr;background:#141414;border:1px solid #2a2a2a}
+.ed-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1a1a1a}
+.ed-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;filter:grayscale(1) contrast(.7) brightness(.8)}
+.on .ed-img img{animation:develop 3.6s .5s ease-out forwards}
+@keyframes develop{to{filter:none}}
+.ed-tag{position:absolute;left:10px;top:10px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:#0A0A0A;color:var(--white);padding:5px 8px}
+.ed-panel{list-style:none;margin:0;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.ed-panel li{display:flex;flex-direction:column;gap:8px}
+.ed-panel b{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-b)}
+.ed-panel i{position:relative;display:block;height:2px;background:#333}
+.ed-panel em{position:absolute;top:-6px;left:20%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--white)}
+.on .ed-panel em{animation:knob 2.8s calc(var(--k) * 300ms + 600ms) cubic-bezier(.5,0,.2,1) infinite alternate}
+@keyframes knob{0%{left:20%}100%{left:var(--v)}}
+.on .ed-panel li:first-child em{background:var(--red)}
+.ed-hand{position:absolute;right:-14px;bottom:-16px;background:var(--red);color:#0A0A0A;font-family:var(--head);font-size:22px;text-transform:uppercase;padding:6px 14px;transform:rotate(-4deg)}
+@media (max-width:820px){
+  .rail{left:var(--edge);right:var(--edge);font-size:9px;letter-spacing:.08em}
+  .stage{height:790px}
+  .scene.craft{grid-template-columns:1fr}
+  .scene.craft h3{font-size:clamp(38px,10vw,56px)}
+  .edit{width:min(100%,300px)}
+  .scene .s-body{font-size:14px}
+  .ai-sub{margin-top:-24px}
+}
+@media (prefers-reduced-motion: reduce){.rail-dot,.ed-panel em,.ed-img img{transition:none!important;animation:none!important}.ed-img img{filter:none}.ed-panel em{left:var(--v)}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#181818">
 </head>
@@ -747,30 +785,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="ai" id="ai" aria-labelledby="aih">
     <div class="ai-in">
       <h2 id="aih">How I use <em>AI</em> responsibly</h2>
+      <p class="ai-sub">Where AI fits in how I build a campaign, and where it stops.</p>
       <div class="stage" aria-live="off">
-        <article class="scene on" data-label="Research">
+        <ol class="rail" aria-hidden="true"><li>Insight</li><li>Concept</li><li>Craft</li><li>Reach</li><li>Launch</li><i class="rail-dot"></i></ol>
+        <article class="scene on" data-label="Insight">
           <div class="s-copy">
-            <p class="kick fu" style="--d:0"><b>01</b> Research</p>
+            <p class="kick fu" style="--d:0"><b>01</b> Insight</p>
             <h3><span class="ln"><span style="--d:150">Research,</span></span><span class="ln"><span style="--d:270">faster</span></span></h3>
-            <p class="s-body fu" style="--d:500">At the New York State Senate I use ChatGPT and Claude to gather and summarize sources, then check what matters myself.</p>
+            <p class="s-body fu" style="--d:500">At the New York State Senate I use ChatGPT and Claude to gather and summarize sources. Then I check what matters myself.</p>
             <ul class="chips fu" style="--d:650"><li>ChatGPT</li><li>Claude</li></ul>
           </div>
           <div class="s-vis" aria-hidden="true"><div class="doc"><i style="--w:92%;--k:0"></i><i style="--w:78%;--k:1"></i><i style="--w:96%;--k:2"></i><i style="--w:64%;--k:3"></i><i style="--w:88%;--k:4"></i><i style="--w:72%;--k:5"></i><i style="--w:90%;--k:6"></i><i style="--w:58%;--k:7"></i><span class="scan"></span><div class="note">Summary<span></span><span></span><span></span></div></div></div>
         </article>
-        <article class="scene" data-label="Outreach">
+        <article class="scene" data-label="Concept">
           <div class="s-copy">
-            <p class="kick fu" style="--d:0"><b>02</b> Outreach</p>
-            <h3><span class="ln"><span style="--d:150">Outreach</span></span><span class="ln"><span style="--d:270">at scale</span></span></h3>
-            <p class="s-body fu" style="--d:500">At TransPerfect I used agentic AI to run personalized client outreach, while I owned the conversations and relationships.</p>
-            <ul class="chips fu" style="--d:650"><li>Agentic AI</li></ul>
-          </div>
-          <div class="s-vis" aria-hidden="true"><div class="net"><span class="hub"></span><span class="ray" style="--a:0deg;--k:0"></span><span class="ray" style="--a:45deg;--k:1"></span><span class="ray" style="--a:90deg;--k:2"></span><span class="ray" style="--a:135deg;--k:3"></span><span class="ray" style="--a:180deg;--k:4"></span><span class="ray" style="--a:225deg;--k:5"></span><span class="ray" style="--a:270deg;--k:6"></span><span class="ray" style="--a:315deg;--k:7"></span></div></div>
-        </article>
-        <article class="scene" data-label="Creative">
-          <div class="s-copy">
-            <p class="kick fu" style="--d:0"><b>03</b> Creative</p>
-            <h3><span class="ln"><span style="--d:150">Portrait to</span></span><span class="ln"><span style="--d:270">animation</span></span></h3>
-            <p class="s-body fu" style="--d:500">These illustrations started as my own portrait. I directed Gemini and Google Flow to redraw it and Veo to bring it to life.</p>
+            <p class="kick fu" style="--d:0"><b>02</b> Concept</p>
+            <h3><span class="ln"><span style="--d:150">Ideas you</span></span><span class="ln"><span style="--d:270">can <em>see</em></span></span></h3>
+            <p class="s-body fu" style="--d:500">I direct Gemini, Google Flow and Veo to turn a rough idea into a picture fast. The illustrations on this site began as my own portrait.</p>
             <ul class="chips fu" style="--d:650"><li>Gemini</li><li>Google Flow</li><li>Veo</li></ul>
           </div>
           <div class="s-vis" aria-hidden="true"><div class="chain">
@@ -781,25 +812,33 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
             <figure class="fu" style="--d:1400"><div class="fr"><video class="loop" src="events.mp4" poster="events-poster.jpg" muted loop playsinline preload="none"></video></div><figcaption>Veo</figcaption></figure>
           </div></div>
         </article>
-        <article class="scene" data-label="This site">
+        <article class="scene craft" data-label="Craft">
           <div class="s-copy">
-            <p class="kick fu" style="--d:0"><b>04</b> This website</p>
+            <p class="kick fu" style="--d:0"><b>03</b> Craft</p>
+            <h3><span class="ln"><span style="--d:150">The craft</span></span><span class="ln"><span style="--d:270">is <em>mine.</em></span></span></h3>
+            <p class="s-body fu" style="--d:500">The finished work is made by hand: my photography, design and video, edited in Lightroom, Photoshop, Illustrator and Premiere Pro.</p>
+            <ul class="chips fu" style="--d:650"><li>Lightroom</li><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li></ul>
+          </div>
+          <div class="s-vis" aria-hidden="true"><div class="edit"><div class="ed-img"><img src="creative/img/padma-sketch.jpg" alt="" loading="lazy"><span class="ed-tag">Photoshop</span></div><ul class="ed-panel"><li style="--k:0;--v:62%"><b>Exposure</b><i><em></em></i></li><li style="--k:1;--v:38%"><b>Contrast</b><i><em></em></i></li><li style="--k:2;--v:74%"><b>Highlights</b><i><em></em></i></li><li style="--k:3;--v:46%"><b>Shadows</b><i><em></em></i></li></ul><span class="ed-hand">By hand</span></div></div>
+        </article>
+        <article class="scene" data-label="Reach">
+          <div class="s-copy">
+            <p class="kick fu" style="--d:0"><b>04</b> Reach</p>
+            <h3><span class="ln"><span style="--d:150">Outreach</span></span><span class="ln"><span style="--d:270">at scale</span></span></h3>
+            <p class="s-body fu" style="--d:500">At TransPerfect I used agentic AI to run personalized client outreach, while I owned the conversations and relationships.</p>
+            <ul class="chips fu" style="--d:650"><li>Agentic AI</li></ul>
+          </div>
+          <div class="s-vis" aria-hidden="true"><div class="net"><span class="hub"></span><span class="ray" style="--a:0deg;--k:0"></span><span class="ray" style="--a:45deg;--k:1"></span><span class="ray" style="--a:90deg;--k:2"></span><span class="ray" style="--a:135deg;--k:3"></span><span class="ray" style="--a:180deg;--k:4"></span><span class="ray" style="--a:225deg;--k:5"></span><span class="ray" style="--a:270deg;--k:6"></span><span class="ray" style="--a:315deg;--k:7"></span></div></div>
+        </article>
+        <article class="scene" data-label="Launch">
+          <div class="s-copy">
+            <p class="kick fu" style="--d:0"><b>05</b> Launch</p>
             <h3><span class="ln"><span style="--d:150">Built with</span></span><span class="ln"><span style="--d:270">Claude</span></span></h3>
             <p class="s-body fu" style="--d:500">I designed this site in conversation with Claude. Every choice, from the fonts and the yellow to the photos and the words, was mine.</p>
             <ul class="chips fu" style="--d:650"><li>Claude</li></ul>
           </div>
-          <div class="s-vis" aria-hidden="true">
-            <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="pg"><div class="b1" style="--k:0"></div><div class="b2" style="--k:1"></div><div class="b3" style="--k:2"></div><div class="b4" style="--k:3"></div></div></div>
-            <div class="chat"><span style="--k:0">Make the headline bigger.</span><span style="--k:1">Use the yellow sparingly.</span></div>
-          </div>
-        </article>
-        <article class="scene craft" data-label="The craft">
-          <div class="s-copy">
-            <p class="kick fu" style="--d:0"><b>05</b> The craft</p>
-            <h3><span class="ln"><span style="--d:150">AI speeds me up.</span></span><span class="ln"><span style="--d:270">The craft is <em>mine.</em></span></span></h3>
-            <p class="s-body fu" style="--d:600">My photography, design and video editing are done by hand.</p>
-            <ul class="chips fu" style="--d:750"><li>Lightroom</li><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li></ul>
-          </div>
+          <div class="s-vis" aria-hidden="true"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="pg"><div class="b1" style="--k:0"></div><div class="b2" style="--k:1"></div><div class="b3" style="--k:2"></div><div class="b4" style="--k:3"></div></div></div>
+            <div class="chat"><span style="--k:0">Make the headline bigger.</span><span style="--k:1">Use the yellow sparingly.</span></div></div>
         </article>
         <button type="button" class="arw arw-prev" aria-label="Previous scene"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         <button type="button" class="arw arw-next" aria-label="Next scene"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -808,11 +847,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
       <div class="ai-nav">
         <ol>
-          <li><button type="button" aria-current="true"><span class="track"><i></i></span><span class="t">Research</span></button></li>
-          <li><button type="button"><span class="track"><i></i></span><span class="t">Outreach</span></button></li>
-          <li><button type="button"><span class="track"><i></i></span><span class="t">Creative</span></button></li>
-          <li><button type="button"><span class="track"><i></i></span><span class="t">This site</span></button></li>
-          <li><button type="button"><span class="track"><i></i></span><span class="t">The craft</span></button></li>
+          <li><button type="button" aria-current="true"><span class="track"><i></i></span><span class="t">Insight</span></button></li>
+          <li><button type="button"><span class="track"><i></i></span><span class="t">Concept</span></button></li>
+          <li><button type="button"><span class="track"><i></i></span><span class="t">Craft</span></button></li>
+          <li><button type="button"><span class="track"><i></i></span><span class="t">Reach</span></button></li>
+          <li><button type="button"><span class="track"><i></i></span><span class="t">Launch</span></button></li>
         </ol>
         <button type="button" class="pp" aria-label="Pause animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></button>
       </div>
@@ -863,13 +902,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 (function(){
   var sec=document.querySelector('.ai');if(!sec)return;
   var scenes=[].slice.call(sec.querySelectorAll('.scene')),btns=[].slice.call(sec.querySelectorAll('.ai-nav ol button')),pp=sec.querySelector('.pp');
-  var DUR=4200,i=0,t=null,visible=false,userPaused=false;
+  var DUR=5200,i=0,t=null,visible=false,userPaused=false;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   sec.style.setProperty('--dur',DUR+'ms');
   function vids(on){scenes.forEach(function(s,k){s.querySelectorAll('video').forEach(function(v){if(on&&k===i&&!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})})}
   var wipe=sec.querySelector('.wipe'),first=true,wt=null;
   scenes.forEach(function(s,k){s.setAttribute('data-n','0'+(k+1))});
+  var rail=[].slice.call(sec.querySelectorAll('.rail li')),rd=sec.querySelector('.rail-dot');
   function swap(){scenes.forEach(function(s,k){s.classList.toggle('on',k===i)})}
+  function railSet(){rail.forEach(function(l,k){l.classList.toggle('done',k<i);l.classList.toggle('cur',k===i)});if(rd&&rail[i]){rd.style.left=(rail[i].offsetLeft+rail[i].offsetWidth/2)+'px'}}
+  window.addEventListener('resize',function(){railSet()});
   function show(n){
     var same=((n+scenes.length)%scenes.length)===i;
     i=(n+scenes.length)%scenes.length;
@@ -882,7 +924,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       else b.removeAttribute('aria-current');
     });
     var sb=sec.querySelector('.stage-bar i');sb.classList.remove('run');void sb.offsetWidth;if(!rm&&!userPaused)sb.classList.add('run');
-    vids(true);schedule();
+    railSet();vids(true);schedule();
   }
   function running(){return visible&&!userPaused&&!rm&&!document.hidden}
   function schedule(){clearTimeout(t);sec.classList.toggle('paused',!running());if(running())t=setTimeout(function(){show(i+1)},DUR)}
